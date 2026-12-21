@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn full_catalog_is_sorted_and_reachable() {
-        assert_eq!(ICONS.len(), 61);
+        assert_eq!(ICONS.len(), 64);
         assert!(ICONS.windows(2).all(|w| w[0].key < w[1].key));
         for entry in ICONS {
             let item = icon(entry.key).unwrap();
@@ -108,6 +108,23 @@ mod tests {
             assert_eq!(i.svg(Style::default(), 33), i.illustrated);
             assert_eq!(i.svg(Style::Outline, 16), i.outline);
             assert_eq!(i.svg(Style::Outline, 128), i.outline);
+        }
+    }
+
+    #[test]
+    fn specialist_media_have_distinct_artwork() {
+        for (key, group, other) in [
+            ("gamecube", "disc", "disc"),
+            ("psp-umd", "disc", "disc"),
+            ("psp-umd", "disc", "gamecube"),
+            ("ps-vita", "cartridge", "switch"),
+        ] {
+            let item = icon(key).unwrap();
+            let reference = icon(other).unwrap();
+            assert_eq!(item.group, group);
+            assert_ne!(item.illustrated, reference.illustrated);
+            assert_ne!(item.compact, reference.compact);
+            assert_ne!(item.outline, reference.outline);
         }
     }
 

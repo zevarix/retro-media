@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "collection": "Orbit",
   "fallback": "floppy",
   "unknownContainer": "archive",
@@ -205,6 +205,14 @@
       "compact": "assets/compact/game-gear.svg"
     },
     {
+      "key": "gamecube",
+      "name": "GameCube",
+      "group": "disc",
+      "outline": "assets/outline/gamecube.svg",
+      "illustrated": "assets/illustrated/gamecube.svg",
+      "compact": "assets/compact/gamecube.svg"
+    },
+    {
       "key": "genesis",
       "name": "Genesis / Mega Drive",
       "group": "cartridge",
@@ -347,6 +355,22 @@
       "outline": "assets/outline/pokemon-mini.svg",
       "illustrated": "assets/illustrated/pokemon-mini.svg",
       "compact": "assets/compact/pokemon-mini.svg"
+    },
+    {
+      "key": "ps-vita",
+      "name": "PS Vita",
+      "group": "cartridge",
+      "outline": "assets/outline/ps-vita.svg",
+      "illustrated": "assets/illustrated/ps-vita.svg",
+      "compact": "assets/compact/ps-vita.svg"
+    },
+    {
+      "key": "psp-umd",
+      "name": "PSP UMD",
+      "group": "disc",
+      "outline": "assets/outline/psp-umd.svg",
+      "illustrated": "assets/illustrated/psp-umd.svg",
+      "compact": "assets/compact/psp-umd.svg"
     },
     {
       "key": "pv-1000",
