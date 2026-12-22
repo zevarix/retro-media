@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Verify generated catalogs, gallery, Iconify, JS, Python and Qt
+        run: npm run check
+
+      - name: Run JS and Iconify tests
+        run: npm test
+
+      - name: Type-check TypeScript declarations
+        run: npx --yes typescript@5.8 --noEmit -p tools/tsconfig.check.json
+
+      - name: Dry-run npm package
+        run: npm pack --dry-run
+
+      - name: Run Python unit tests
+        env:
+          PYTHONPATH: python
+        run: python3 -m unittest discover -s python/tests -v
+
+      - name: Check Rust formatting
+        run: cargo fmt --check
+
+      - name: Run Rust test matrix across feature flags
+        run: |
+          set -euo pipefail
+          cargo test --offline
+          cargo test --offline --no-default-features --features outline
+          cargo test --offline --no-default-features --features illustrated
+          cargo test --offline --no-default-features --features compact
+          cargo test --offline --no-default-features --features illustrated,compact
+          cargo test --offline --no-default-features
+
+      - name: Run Clippy across feature flags
+        run: |
+          set -euo pipefail
+          cargo clippy --offline --all-targets -- -D warnings
+          cargo clippy --offline --no-default-features --features outline --all-targets -- -D warnings
+          cargo clippy --offline --no-default-features --all-targets -- -D warnings
+
+      - name: Check rustdoc and crate packaging
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          set -euo pipefail
+          cargo doc --offline --no-deps
+          cargo package --offline --list > /dev/null

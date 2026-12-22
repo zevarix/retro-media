@@ -2,7 +2,7 @@
 
 **Orbit** is a set of 216 icons for game libraries, launchers and file browsers. Each pair shows **Illustrated** on the left and **Outline** on the right. Cartridges share an unlettered planet sticker so the shell, grip and contacts stand out.
 
-[Interactive gallery](https://zevarix.github.io/retro-media/) · [Download the v0.3.0 artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.3.0/retro-media-0.3.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Other ecosystems](#other-ecosystems) · [Browse all keys](manifest.json)
+[Interactive gallery](https://zevarix.github.io/retro-media/) · [Download the v0.4.0 artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.4.0/retro-media-0.4.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Other ecosystems](#other-ecosystems) · [Browse all keys](manifest.json)
 
 ## All 216 designs
 
@@ -59,7 +59,7 @@ These designs cover 56 cartridges and cards, three optical formats, a floppy dis
 Add this line under `[dependencies]` in your application and commit your lockfile.
 
 ```toml
-retro-media = { git = "https://github.com/zevarix/retro-media.git", tag = "v0.3.0" }
+retro-media = { git = "https://github.com/zevarix/retro-media.git", tag = "v0.4.0" }
 ```
 
 ```rust
@@ -92,7 +92,7 @@ The crate uses `no_std`, has no dependencies and embeds only the SVG artwork and
 All three artwork variants (`illustrated`, `compact`, `outline`) are enabled by default. To shrink binary size when you only render one style, disable default features:
 
 ```toml
-retro-media = { version = "0.3.0", default-features = false, features = ["outline"] }
+retro-media = { version = "0.4.0", default-features = false, features = ["outline"] }
 ```
 
 ## Other ecosystems
@@ -125,7 +125,7 @@ retro-media = { version = "0.3.0", default-features = false, features = ["outlin
 
 Load each SVG as its own image. When inlining several in one DOM, scope gradient and clip IDs per instance. For a virtualized list, cache rendered output by key, style, logical size, scale and tint. Pair each icon with a meaningful name or mark it decorative if text already provides one.
 
-The separate [Orbit download](https://github.com/zevarix/retro-media/releases/tag/v0.3.0) includes the SVGs, transparent illustrated PNGs from 16 to 1024 px, 1024 px lossless WebPs, a manifest, previews and SHA-256 checksums. Raster sizes through 48 px use the compact source. For exact control at high DPI use the vector source selected by logical size.
+The separate [Orbit download](https://github.com/zevarix/retro-media/releases/tag/v0.4.0) includes the SVGs, transparent illustrated PNGs from 16 to 1024 px, 1024 px lossless WebPs, a manifest, previews and SHA-256 checksums. Raster sizes through 48 px use the compact source. For exact control at high DPI use the vector source selected by logical size.
 
 ## Map physical media
 

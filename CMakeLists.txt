@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(retro_media VERSION 0.3.0 LANGUAGES NONE)
+project(retro_media VERSION 0.4.0 LANGUAGES NONE)
 
 add_library(retro_media_assets INTERFACE)
 add_library(retro_media::assets ALIAS retro_media_assets)
