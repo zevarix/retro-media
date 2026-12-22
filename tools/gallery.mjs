@@ -1,60 +1,52 @@
-// Preview boards for the README and the optional artwork download.
+// Render paired previews from the same SVGs embedded by the crate.
 import './catalog.mjs'
-import {readFileSync, writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import sharp from 'sharp'
 
 const {icons} = JSON.parse(readFileSync('manifest.json', 'utf8'))
-const sheets = [
-  ['classic', 'Home consoles', [
-    'nes famicom snes super-famicom', 'n64 virtual-boy neo-geo-aes jaguar',
-    'sg-1000 master-system genesis 32x', 'atari-2600 atari-5200 atari-7800 xegs'
-  ]],
-  ['cards', 'Handhelds and game cards', [
-    'game-boy game-boy-color game-boy-advance pokemon-mini', 'ds 3ds switch ps-vita',
-    'game-gear lynx neo-geo-pocket neo-geo-pocket-color', 'wonderswan wonderswan-color game-com supervision'
-  ]],
-  ['specialty', 'Early consoles and computers', [
-    'channel-f astrocade intellivision colecovision', 'odyssey-2 vectrex arcadia-2001 creativision',
-    'apf-mp1000 super-vision-8000 studio-ii telstar-arcade', 'super-acan pv-1000 c64gs rx-78'
-  ]],
-  ['formats', 'Specialty media and archives', [
-    'loopy adventure-vision microvision mega-duck', 'gamate n-gage hucard my-card',
-    'disc gamecube psp-umd floppy', 'zip rar 7z archive'
-  ]]
-]
+const sheets = JSON.parse(readFileSync('tools/sheets.json', 'utf8'))
+const byKey = new Map(icons.map(i => [i.key, i]))
+const names = sheets.map(sheet => sheet.file)
+assert.equal(new Set(names).size, names.length, 'Sheet names must be unique')
+assert.deepEqual(sheets.flatMap(sheet => sheet.keys).sort(), [...byKey.keys()],
+  'Show every key exactly once')
 const readme = readFileSync('README.md', 'utf8')
-for (const [file] of sheets) {
-  assert(readme.split('\n').some(line => line.startsWith('![') && line.endsWith('](docs/' + file + '.png)')),
-    'Missing inline preview for ' + file)
-}
-const keys = sheets.flatMap(([, , rows]) => rows.join(' ').split(' '))
-assert.deepEqual(keys.sort(), icons.map(i => i.key), 'Show every key exactly once')
+const previews = Array.from(readme.matchAll(/^!\[.*?\]\(docs\/(.+?)\.png\)\r?$/gm), m => m[1])
+assert.deepEqual(previews, names, 'Embed all sheets in the README in gallery order')
+
 const rect = (x,y,w,h,fill,r=0) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
 const text = (x,y,label,size,color,align='start') =>
   `<text x="${x}" y="${y}" font-family="Inter, DejaVu Sans" font-size="${size}" font-weight="bold" fill="${color}" text-anchor="${align}">${label.replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`
-const accents = ['#9dcaff','#a1edce','#faca8b','#c2b2ff']
-const w = 1440, h = 810
-for (const [n,[file,heading,rows]] of sheets.entries()) {
-  let svg = rect(0,0,w,h,'#101622')
-  const layers = [], color = accents[n]
-  svg += text(36,53,heading,33,'#f4f8ff')
-  svg += text(w-36,50,'ORBIT    /    0'+(n+1)+'     OF     04',19,color,'end')
-  for (const [j,key] of rows.join(' ').split(' ').entries()) {
-    const item = icons.find(i => i.key === key)
-    const x = 32 + (j % 4) * 347, y = 82 + Math.floor(j / 4) * 176
-    svg += rect(x,y,335,164,'#1c2739',14)
-    svg += text(x+167.5,y+143,item.name,21,'#f2f6ff','middle')
-    svg += rect(x+167,y+32,1,64,'#425069')
-    for (const [variant,offset] of [['illustrated',49],['outline',182]]) {
+const accents = ['#8ce5d5','#b9bdff','#fac58f','#98ceff']
+const width = 1440
+for (const [n,{file,title,keys}] of sheets.entries()) {
+  const cols = keys.length === 10 ? 5 : 4
+  const height = 96 + 180 * Math.ceil(keys.length / cols)
+  const step = Math.floor((width - 48) / cols)
+  const mid = (step - 12) / 2
+  const color = accents[n % accents.length]
+  const layers = []
+  let svg = rect(0,0,width,height,'#101622')
+  svg += text(32,53,title,34,'#f4f8ff')
+  svg += text(width-32,50,'ORBIT    /    ' + String(n+1).padStart(2,'0') + '    OF    ' + sheets.length,20,color,'end')
+  for (const [j,key] of keys.entries()) {
+    const item = byKey.get(key)
+    const x = 30 + (j % cols) * step, y = 76 + Math.floor(j / cols) * 180
+    svg += rect(x,y,step-12,168,'#1c2739',14)
+    svg += text(x+mid,y+147,item.name,cols === 5 || item.name.length > 23 ? 20 : 22,'#f2f6ff','middle')
+    svg += rect(x+mid,y+32,1,68,'#425069')
+    for (const [variant,direction] of [['illustrated',-1],['outline',1]]) {
       const bytes = readFileSync(item[variant],'utf8')
-        .replace('currentColor',color).replace(/width="\d+" height="\d+"/,'width="208" height="208"')
-      const input = await sharp(Buffer.from(bytes)).resize(104,104).png().toBuffer()
-      layers.push({input,left:x+offset,top:y+11})
+        .replace('currentColor',color).replace(/width="\d+" height="\d+"/,'width="324" height="324"')
+      const input = await sharp(Buffer.from(bytes)).resize(108,108).png().toBuffer()
+      layers.push({input,left:Math.round(x+mid+direction*mid*0.47-54),top:y+10})
     }
   }
-  const page = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${svg}</svg>`)
-  const buffer = await sharp(page).composite(layers).png().toBuffer()
-  writeFileSync('docs/' + file + '.png', buffer)
+  const page = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${svg}</svg>`)
+  await sharp(page).composite(layers).png().toFile('docs/' + file + '.png')
 }
+assert.deepEqual(readdirSync('docs').filter(f => f.endsWith('.png')).sort(),
+  names.map(f => f + '.png').sort(), 'Check for obsolete previews')
+console.log(sheets.length + ' README previews rendered')

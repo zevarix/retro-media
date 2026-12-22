@@ -1,0 +1,320 @@
+[
+  {
+    "file": "systems-12",
+    "title": "Classic consoles and handhelds",
+    "keys": [
+      "system-nes",
+      "system-snes",
+      "system-genesis",
+      "system-n64",
+      "system-gamecube",
+      "system-playstation",
+      "system-game-boy",
+      "system-gba",
+      "system-ds",
+      "system-switch"
+    ]
+  },
+  {
+    "file": "systems-01",
+    "title": "Nintendo",
+    "keys": [
+      "system-famicom",
+      "system-fds",
+      "system-super-famicom",
+      "system-satellaview",
+      "system-sufami-turbo",
+      "system-64dd",
+      "system-virtual-boy",
+      "system-wii",
+      "system-wii-u",
+      "system-game-boy-color",
+      "system-pokemon-mini",
+      "system-e-reader"
+    ]
+  },
+  {
+    "file": "systems-02",
+    "title": "Sega and arcade boards",
+    "keys": [
+      "system-sg-1000",
+      "system-mark-iii",
+      "system-master-system",
+      "system-game-gear",
+      "system-32x",
+      "system-sega-cd",
+      "system-saturn",
+      "system-dreamcast",
+      "system-pico",
+      "system-beena",
+      "system-naomi",
+      "system-naomi-2"
+    ]
+  },
+  {
+    "file": "systems-03",
+    "title": "Disc consoles and handhelds",
+    "keys": [
+      "system-ps2",
+      "system-ps3",
+      "system-psp",
+      "system-ps-vita",
+      "system-xbox",
+      "system-xbox-360",
+      "system-dsi",
+      "system-3ds",
+      "system-new-3ds",
+      "system-cd-i",
+      "system-3do",
+      "system-zeebo"
+    ]
+  },
+  {
+    "file": "systems-04",
+    "title": "Atari and early home consoles",
+    "keys": [
+      "system-atari-2600",
+      "system-atari-5200",
+      "system-atari-7800",
+      "system-atari-800",
+      "system-xegs",
+      "system-atari-st",
+      "system-jaguar",
+      "system-jaguar-cd",
+      "system-lynx",
+      "system-channel-f",
+      "system-odyssey-2",
+      "system-intellivision"
+    ]
+  },
+  {
+    "file": "systems-05",
+    "title": "Early and specialty hardware",
+    "keys": [
+      "system-colecovision",
+      "system-telstar",
+      "system-telstar-arcade",
+      "system-astrocade",
+      "system-vectrex",
+      "system-apf-mp1000",
+      "system-arcadia-2001",
+      "system-adventure-vision",
+      "system-microvision",
+      "system-studio-ii",
+      "system-videopac-plus",
+      "system-creativision"
+    ]
+  },
+  {
+    "file": "systems-06",
+    "title": "NEC, SNK and Japanese consoles",
+    "keys": [
+      "system-pc-engine",
+      "system-turbografx-16",
+      "system-turboexpress",
+      "system-pc-engine-cd",
+      "system-supergrafx",
+      "system-pc-fx",
+      "system-neo-geo-aes",
+      "system-neo-geo-cd",
+      "system-loopy",
+      "system-pv-1000",
+      "system-super-acan",
+      "system-super-vision-8000"
+    ]
+  },
+  {
+    "file": "systems-07",
+    "title": "Handhelds",
+    "keys": [
+      "system-wonderswan",
+      "system-wonderswan-color",
+      "system-neo-geo-pocket",
+      "system-neo-geo-pocket-color",
+      "system-pocket-challenge-v2",
+      "system-gamate",
+      "system-game-com",
+      "system-mega-duck",
+      "system-supervision",
+      "system-gp32",
+      "system-game-master",
+      "system-n-gage"
+    ]
+  },
+  {
+    "file": "systems-08",
+    "title": "Specialty and learning systems",
+    "keys": [
+      "system-cassette-vision",
+      "system-super-cassette-vision",
+      "system-vc-4000",
+      "system-dina",
+      "system-gx4000",
+      "system-c64gs",
+      "system-leappad",
+      "system-leapster",
+      "system-v-smile",
+      "system-picno",
+      "system-uzebox",
+      "system-arduboy"
+    ]
+  },
+  {
+    "file": "systems-09",
+    "title": "Home computers and CD systems",
+    "keys": [
+      "system-c64",
+      "system-vic-20",
+      "system-plus-4",
+      "system-amiga",
+      "system-cd32",
+      "system-cdtv",
+      "system-pet",
+      "system-apple-ii",
+      "system-cpc",
+      "system-zx81",
+      "system-zx-spectrum",
+      "system-zx-spectrum-plus3"
+    ]
+  },
+  {
+    "file": "systems-10",
+    "title": "Desktop and keyboard computers",
+    "keys": [
+      "system-pc-88",
+      "system-pc-98",
+      "system-fm-towns",
+      "system-x1",
+      "system-x68000",
+      "system-msx",
+      "system-msx2",
+      "system-svi-318",
+      "system-mo5",
+      "system-tv-computer",
+      "system-enterprise-128",
+      "system-rx-78"
+    ]
+  },
+  {
+    "file": "systems-11",
+    "title": "Arcade, mobile and software",
+    "keys": [
+      "system-arcade",
+      "system-atomiswave",
+      "system-lcd-game",
+      "system-dos",
+      "system-j2me",
+      "system-palm",
+      "system-symbian",
+      "system-fantasy",
+      "system-game-port",
+      "system-engine",
+      "system-vm",
+      "system-platform"
+    ]
+  },
+  {
+    "file": "supporting-files",
+    "title": "Supporting files",
+    "keys": [
+      "save",
+      "bios",
+      "patch",
+      "dat",
+      "manual",
+      "playlist",
+      "artwork",
+      "video",
+      "text",
+      "file"
+    ]
+  },
+  {
+    "file": "classic",
+    "title": "Home consoles",
+    "keys": [
+      "nes",
+      "famicom",
+      "snes",
+      "super-famicom",
+      "n64",
+      "virtual-boy",
+      "neo-geo-aes",
+      "jaguar",
+      "sg-1000",
+      "master-system",
+      "genesis",
+      "32x",
+      "atari-2600",
+      "atari-5200",
+      "atari-7800",
+      "xegs"
+    ]
+  },
+  {
+    "file": "cards",
+    "title": "Handhelds and game cards",
+    "keys": [
+      "game-boy",
+      "game-boy-color",
+      "game-boy-advance",
+      "pokemon-mini",
+      "ds",
+      "3ds",
+      "switch",
+      "ps-vita",
+      "game-gear",
+      "lynx",
+      "neo-geo-pocket",
+      "neo-geo-pocket-color",
+      "wonderswan",
+      "wonderswan-color",
+      "game-com",
+      "supervision"
+    ]
+  },
+  {
+    "file": "specialty",
+    "title": "Early consoles and computers",
+    "keys": [
+      "channel-f",
+      "astrocade",
+      "intellivision",
+      "colecovision",
+      "odyssey-2",
+      "vectrex",
+      "arcadia-2001",
+      "creativision",
+      "apf-mp1000",
+      "super-vision-8000",
+      "studio-ii",
+      "telstar-arcade",
+      "super-acan",
+      "pv-1000",
+      "c64gs",
+      "rx-78"
+    ]
+  },
+  {
+    "file": "formats",
+    "title": "Specialty media and archives",
+    "keys": [
+      "loopy",
+      "adventure-vision",
+      "microvision",
+      "mega-duck",
+      "gamate",
+      "n-gage",
+      "hucard",
+      "my-card",
+      "disc",
+      "gamecube",
+      "psp-umd",
+      "floppy",
+      "zip",
+      "rar",
+      "7z",
+      "archive"
+    ]
+  }
+]

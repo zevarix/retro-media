@@ -1,12 +1,50 @@
 # Retro Media
 
-**Orbit** brings 64 game media and archive icons to libraries, file browsers and launchers. Each pair below shows **Illustrated** on the left and **Outline** on the right. The cartridges share an original, unlettered planet sticker so their shapes do the talking.
+**Orbit** is a set of 216 icons for game libraries, launchers and file browsers. Each pair shows **Illustrated** on the left and **Outline** on the right. Cartridges share an unlettered planet sticker so the shell, grip and contacts stand out.
 
-[Download the artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.2.0/retro-media-0.2.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Browse all keys](manifest.json)
+[Download the v0.3.0 artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.3.0/retro-media-0.3.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Browse all keys](manifest.json)
 
-## All 64 designs
+## All 216 designs
 
-[Home consoles](docs/classic.png) · [Handhelds and game cards](docs/cards.png) · [Early consoles and computers](docs/specialty.png) · [Specialty media and archives](docs/formats.png)
+[142 systems and categories](#systems-and-categories) · [10 supporting files](#supporting-files) · [64 media and archives](#media-and-archives)
+
+### Systems and categories
+
+Use these icons for platform lists and filters. For example, `system-gamecube` shows the console and `gamecube` shows its mini-disc. Some designs represent a family of computers or a software category.
+
+![Classic consoles and handhelds — NES, SNES, Genesis / Mega Drive, Nintendo 64, GameCube, PlayStation, Game Boy, Game Boy Advance, Nintendo DS, Switch](docs/systems-12.png)
+
+![Nintendo — Famicom, Famicom Disk System, Super Famicom, Satellaview, Sufami Turbo, Nintendo 64DD, Virtual Boy, Wii, Wii U, Game Boy Color, Pokémon Mini, e-Reader](docs/systems-01.png)
+
+![Sega and arcade boards — SG-1000, Mark III, Master System, Game Gear, 32X, Mega-CD / Sega CD, Saturn, Dreamcast, Pico, Advanced Beena, NAOMI, NAOMI 2](docs/systems-02.png)
+
+![Disc consoles and handhelds — PlayStation 2, PlayStation 3, PSP, PS Vita, Xbox, Xbox 360, Nintendo DSi, Nintendo 3DS, New Nintendo 3DS, Philips CD-i, 3DO, Zeebo](docs/systems-03.png)
+
+![Atari and early home consoles — Atari 2600, Atari 5200, Atari 7800, Atari 8-bit · 800, Atari XEGS, Atari ST, Jaguar, Jaguar CD, Atari Lynx, Channel F, Odyssey², Intellivision](docs/systems-04.png)
+
+![Early and specialty hardware — ColecoVision, Telstar, Telstar Arcade, Bally Astrocade, Vectrex, APF MP1000, Arcadia 2001, Adventure Vision, Microvision, RCA Studio II, Videopac+, CreatiVision](docs/systems-05.png)
+
+![NEC, SNK and Japanese consoles — PC Engine, TurboGrafx-16, TurboExpress, PC Engine CD, SuperGrafx, PC-FX, Neo Geo AES, Neo Geo CD, Casio Loopy, Casio PV-1000, Super A’Can, Super Vision 8000](docs/systems-06.png)
+
+![Handhelds — WonderSwan, WonderSwan Color, Neo Geo Pocket, Neo Geo Pocket Color, Pocket Challenge V2, Gamate, Game.com, Mega Duck, Supervision, GP32, Game Master, N-Gage](docs/systems-07.png)
+
+![Specialty and learning systems — Cassette Vision, Super Cassette Vision, Interton VC 4000, Dina 2-in-One, Amstrad GX4000, Commodore 64GS, LeapPad, Leapster, V.Smile, Konami Picno, Uzebox, Arduboy](docs/systems-08.png)
+
+![Home computers and CD systems — Commodore 64, VIC-20, Commodore Plus/4, Amiga 500, Amiga CD32, Commodore CDTV, Commodore PET, Apple II, Amstrad CPC 464, ZX81, ZX Spectrum, ZX Spectrum +3](docs/systems-09.png)
+
+![Desktop and keyboard computers — NEC PC-88, NEC PC-98, FM Towns, Sharp X1, Sharp X68000, MSX, MSX2, Spectravideo SVI-318, Thomson MO5, Videoton TV Computer, Enterprise 128, Bandai RX-78](docs/systems-10.png)
+
+![Arcade, mobile and software — Arcade, Atomiswave, LCD handheld, DOS, J2ME, Palm OS, Symbian, Fantasy console, Game or port, Game engine, Virtual machine, Other system](docs/systems-11.png)
+
+### Supporting files
+
+Choose `save`, `bios`, `patch`, `dat`, `manual`, `playlist`, `artwork`, `video`, `text` or `file`. Use `file` for an unknown file. A patch gets its own icon while a patched game keeps its media icon.
+
+![Supporting files — Save, BIOS, Patch, DAT catalog, Manual, Playlist, Artwork, Video, Text file, Unknown file](docs/supporting-files.png)
+
+### Media and archives
+
+These designs cover 56 cartridges and cards, three optical formats, a floppy disk and four archive types.
 
 ![Home consoles — NES, Famicom, SNES, Super Famicom, Nintendo 64, Virtual Boy, Neo Geo AES, Atari Jaguar, SG-1000, Master System, Genesis / Mega Drive, Sega 32X, Atari 2600, Atari 5200, Atari 7800, Atari XE](docs/classic.png)
 
@@ -21,13 +59,17 @@
 Add this line under `[dependencies]` in your application and commit your lockfile.
 
 ```toml
-retro-media = { git = "https://github.com/zevarix/retro-media.git", tag = "v0.2.0" }
+retro-media = { git = "https://github.com/zevarix/retro-media.git", tag = "v0.3.0" }
 ```
 
 ```rust
 use retro_media::{icon, Style, FALLBACK};
 
+let system = icon("system-game-boy").unwrap();
 let media = icon("game-boy").unwrap_or(FALLBACK);
+let document = icon("manual").unwrap();
+assert_eq!(system.group, "system");
+assert_eq!(document.group, "file");
 let row_svg = media.svg(Style::Illustrated, 20);
 let preview_svg = media.svg(Style::Illustrated, 128);
 let stroke_svg = media.svg(Style::Outline, 20);
@@ -48,21 +90,21 @@ The crate uses `no_std`, has no dependencies and embeds only the SVG artwork and
 
 Load each SVG as its own image. When inlining several in one DOM, scope gradient and clip IDs per instance. For a virtualized list, cache rendered output by key, style, logical size, scale and tint. Pair each icon with a meaningful name or mark it decorative if text already provides one.
 
-The separate [Orbit download](https://github.com/zevarix/retro-media/releases/tag/v0.2.0) includes the SVGs, transparent illustrated PNGs from 16 to 1024 px, 1024 px lossless WebPs, a manifest, previews and SHA-256 checksums. Raster sizes through 48 px use the compact source. For exact control at high DPI use the vector source selected by logical size.
+The separate [Orbit download](https://github.com/zevarix/retro-media/releases/tag/v0.3.0) includes the SVGs, transparent illustrated PNGs from 16 to 1024 px, 1024 px lossless WebPs, a manifest, previews and SHA-256 checksums. Raster sizes through 48 px use the compact source. For exact control at high DPI use the vector source selected by logical size.
 
 ## Map physical media
 
-The [manifest](manifest.json) contains 56 cartridge and card entries, three optical formats, a floppy and four container icons. The artwork is stylized. Each key describes a visual choice. The caller determines the actual medium and compatibility.
+The caller supplies the system and medium. The [manifest](manifest.json) lists the exact keys, display names and artwork paths. The crate leaves identity and compatibility decisions to the caller.
 
 - Look up exact keys such as `nes`, `super-famicom` and `neo-geo-pocket-color`. Keep regional and color identities even when two outlines share a silhouette.
 - Use `sg-1000` for a cartridge and `my-card` for a Sega card. Pick by recorded medium for compatible machines. HuCards use `hucard`. Reserve `telstar-arcade` for the triangular cartridge.
 - Use `gamecube` for the smaller GameCube disc, `psp-umd` for the cased PSP disc and `disc` for standard optical media. The PS Vita game card uses `ps-vita`.
 - Use `zip`, `rar`, `7z` or `archive` for a container. Select artwork for each member independently.
-- Unknown keys return `None`. Use the `floppy` fallback when appropriate. Never infer the identity of a game from an icon or a generic file extension.
+- Unknown keys return `None`. The existing `FALLBACK` remains `floppy` for unidentified game media. For an unknown platform, use `system-platform`. Never infer the identity of a game from an icon or a generic file extension.
 
 ## Maintain the collection
 
-The three SVG directories are editable masters. Keep the artwork original and free of lettering, logos and game art. Add each key to `manifest.json` in sorted order and supply all three SVGs. Regenerate the index with `node tools/catalog.mjs --write`, update the expected count in the tests and run the following checks.
+The three SVG directories are editable masters. Keep the artwork original and free of lettering, logos and game art. Add each key to `manifest.json` in sorted order and supply all three SVGs. Place the key on one sheet in `tools/sheets.json` and update its README image and alternative text. Regenerate the index with `node tools/catalog.mjs --write`, update the expected count in the tests and run the following checks.
 
 ```sh
 node tools/catalog.mjs

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "collection": "Orbit",
   "fallback": "floppy",
   "unknownContainer": "archive",
@@ -61,6 +61,14 @@
       "compact": "assets/compact/archive.svg"
     },
     {
+      "key": "artwork",
+      "name": "Artwork",
+      "group": "file",
+      "outline": "assets/outline/artwork.svg",
+      "illustrated": "assets/illustrated/artwork.svg",
+      "compact": "assets/compact/artwork.svg"
+    },
+    {
       "key": "astrocade",
       "name": "Bally Astrocade",
       "group": "cartridge",
@@ -91,6 +99,14 @@
       "outline": "assets/outline/atari-7800.svg",
       "illustrated": "assets/illustrated/atari-7800.svg",
       "compact": "assets/compact/atari-7800.svg"
+    },
+    {
+      "key": "bios",
+      "name": "BIOS",
+      "group": "file",
+      "outline": "assets/outline/bios.svg",
+      "illustrated": "assets/illustrated/bios.svg",
+      "compact": "assets/compact/bios.svg"
     },
     {
       "key": "c64gs",
@@ -125,6 +141,14 @@
       "compact": "assets/compact/creativision.svg"
     },
     {
+      "key": "dat",
+      "name": "DAT catalog",
+      "group": "file",
+      "outline": "assets/outline/dat.svg",
+      "illustrated": "assets/illustrated/dat.svg",
+      "compact": "assets/compact/dat.svg"
+    },
+    {
       "key": "disc",
       "name": "Disc media",
       "group": "disc",
@@ -147,6 +171,14 @@
       "outline": "assets/outline/famicom.svg",
       "illustrated": "assets/illustrated/famicom.svg",
       "compact": "assets/compact/famicom.svg"
+    },
+    {
+      "key": "file",
+      "name": "Unknown file",
+      "group": "file",
+      "outline": "assets/outline/file.svg",
+      "illustrated": "assets/illustrated/file.svg",
+      "compact": "assets/compact/file.svg"
     },
     {
       "key": "floppy",
@@ -261,6 +293,14 @@
       "compact": "assets/compact/lynx.svg"
     },
     {
+      "key": "manual",
+      "name": "Manual",
+      "group": "file",
+      "outline": "assets/outline/manual.svg",
+      "illustrated": "assets/illustrated/manual.svg",
+      "compact": "assets/compact/manual.svg"
+    },
+    {
       "key": "master-system",
       "name": "Master System",
       "group": "cartridge",
@@ -349,6 +389,22 @@
       "compact": "assets/compact/odyssey-2.svg"
     },
     {
+      "key": "patch",
+      "name": "Patch",
+      "group": "file",
+      "outline": "assets/outline/patch.svg",
+      "illustrated": "assets/illustrated/patch.svg",
+      "compact": "assets/compact/patch.svg"
+    },
+    {
+      "key": "playlist",
+      "name": "Playlist",
+      "group": "file",
+      "outline": "assets/outline/playlist.svg",
+      "illustrated": "assets/illustrated/playlist.svg",
+      "compact": "assets/compact/playlist.svg"
+    },
+    {
       "key": "pokemon-mini",
       "name": "Pokémon Mini",
       "group": "cartridge",
@@ -395,6 +451,14 @@
       "outline": "assets/outline/rx-78.svg",
       "illustrated": "assets/illustrated/rx-78.svg",
       "compact": "assets/compact/rx-78.svg"
+    },
+    {
+      "key": "save",
+      "name": "Save",
+      "group": "file",
+      "outline": "assets/outline/save.svg",
+      "illustrated": "assets/illustrated/save.svg",
+      "compact": "assets/compact/save.svg"
     },
     {
       "key": "sg-1000",
@@ -461,6 +525,1142 @@
       "compact": "assets/compact/switch.svg"
     },
     {
+      "key": "system-32x",
+      "name": "32X",
+      "group": "system",
+      "outline": "assets/outline/system-32x.svg",
+      "illustrated": "assets/illustrated/system-32x.svg",
+      "compact": "assets/compact/system-32x.svg"
+    },
+    {
+      "key": "system-3do",
+      "name": "3DO",
+      "group": "system",
+      "outline": "assets/outline/system-3do.svg",
+      "illustrated": "assets/illustrated/system-3do.svg",
+      "compact": "assets/compact/system-3do.svg"
+    },
+    {
+      "key": "system-3ds",
+      "name": "Nintendo 3DS",
+      "group": "system",
+      "outline": "assets/outline/system-3ds.svg",
+      "illustrated": "assets/illustrated/system-3ds.svg",
+      "compact": "assets/compact/system-3ds.svg"
+    },
+    {
+      "key": "system-64dd",
+      "name": "Nintendo 64DD",
+      "group": "system",
+      "outline": "assets/outline/system-64dd.svg",
+      "illustrated": "assets/illustrated/system-64dd.svg",
+      "compact": "assets/compact/system-64dd.svg"
+    },
+    {
+      "key": "system-adventure-vision",
+      "name": "Adventure Vision",
+      "group": "system",
+      "outline": "assets/outline/system-adventure-vision.svg",
+      "illustrated": "assets/illustrated/system-adventure-vision.svg",
+      "compact": "assets/compact/system-adventure-vision.svg"
+    },
+    {
+      "key": "system-amiga",
+      "name": "Amiga 500",
+      "group": "system",
+      "outline": "assets/outline/system-amiga.svg",
+      "illustrated": "assets/illustrated/system-amiga.svg",
+      "compact": "assets/compact/system-amiga.svg"
+    },
+    {
+      "key": "system-apf-mp1000",
+      "name": "APF MP1000",
+      "group": "system",
+      "outline": "assets/outline/system-apf-mp1000.svg",
+      "illustrated": "assets/illustrated/system-apf-mp1000.svg",
+      "compact": "assets/compact/system-apf-mp1000.svg"
+    },
+    {
+      "key": "system-apple-ii",
+      "name": "Apple II",
+      "group": "system",
+      "outline": "assets/outline/system-apple-ii.svg",
+      "illustrated": "assets/illustrated/system-apple-ii.svg",
+      "compact": "assets/compact/system-apple-ii.svg"
+    },
+    {
+      "key": "system-arcade",
+      "name": "Arcade",
+      "group": "system",
+      "outline": "assets/outline/system-arcade.svg",
+      "illustrated": "assets/illustrated/system-arcade.svg",
+      "compact": "assets/compact/system-arcade.svg"
+    },
+    {
+      "key": "system-arcadia-2001",
+      "name": "Arcadia 2001",
+      "group": "system",
+      "outline": "assets/outline/system-arcadia-2001.svg",
+      "illustrated": "assets/illustrated/system-arcadia-2001.svg",
+      "compact": "assets/compact/system-arcadia-2001.svg"
+    },
+    {
+      "key": "system-arduboy",
+      "name": "Arduboy",
+      "group": "system",
+      "outline": "assets/outline/system-arduboy.svg",
+      "illustrated": "assets/illustrated/system-arduboy.svg",
+      "compact": "assets/compact/system-arduboy.svg"
+    },
+    {
+      "key": "system-astrocade",
+      "name": "Bally Astrocade",
+      "group": "system",
+      "outline": "assets/outline/system-astrocade.svg",
+      "illustrated": "assets/illustrated/system-astrocade.svg",
+      "compact": "assets/compact/system-astrocade.svg"
+    },
+    {
+      "key": "system-atari-2600",
+      "name": "Atari 2600",
+      "group": "system",
+      "outline": "assets/outline/system-atari-2600.svg",
+      "illustrated": "assets/illustrated/system-atari-2600.svg",
+      "compact": "assets/compact/system-atari-2600.svg"
+    },
+    {
+      "key": "system-atari-5200",
+      "name": "Atari 5200",
+      "group": "system",
+      "outline": "assets/outline/system-atari-5200.svg",
+      "illustrated": "assets/illustrated/system-atari-5200.svg",
+      "compact": "assets/compact/system-atari-5200.svg"
+    },
+    {
+      "key": "system-atari-7800",
+      "name": "Atari 7800",
+      "group": "system",
+      "outline": "assets/outline/system-atari-7800.svg",
+      "illustrated": "assets/illustrated/system-atari-7800.svg",
+      "compact": "assets/compact/system-atari-7800.svg"
+    },
+    {
+      "key": "system-atari-800",
+      "name": "Atari 8-bit · 800",
+      "group": "system",
+      "outline": "assets/outline/system-atari-800.svg",
+      "illustrated": "assets/illustrated/system-atari-800.svg",
+      "compact": "assets/compact/system-atari-800.svg"
+    },
+    {
+      "key": "system-atari-st",
+      "name": "Atari ST",
+      "group": "system",
+      "outline": "assets/outline/system-atari-st.svg",
+      "illustrated": "assets/illustrated/system-atari-st.svg",
+      "compact": "assets/compact/system-atari-st.svg"
+    },
+    {
+      "key": "system-atomiswave",
+      "name": "Atomiswave",
+      "group": "system",
+      "outline": "assets/outline/system-atomiswave.svg",
+      "illustrated": "assets/illustrated/system-atomiswave.svg",
+      "compact": "assets/compact/system-atomiswave.svg"
+    },
+    {
+      "key": "system-beena",
+      "name": "Advanced Beena",
+      "group": "system",
+      "outline": "assets/outline/system-beena.svg",
+      "illustrated": "assets/illustrated/system-beena.svg",
+      "compact": "assets/compact/system-beena.svg"
+    },
+    {
+      "key": "system-c64",
+      "name": "Commodore 64",
+      "group": "system",
+      "outline": "assets/outline/system-c64.svg",
+      "illustrated": "assets/illustrated/system-c64.svg",
+      "compact": "assets/compact/system-c64.svg"
+    },
+    {
+      "key": "system-c64gs",
+      "name": "Commodore 64GS",
+      "group": "system",
+      "outline": "assets/outline/system-c64gs.svg",
+      "illustrated": "assets/illustrated/system-c64gs.svg",
+      "compact": "assets/compact/system-c64gs.svg"
+    },
+    {
+      "key": "system-cassette-vision",
+      "name": "Cassette Vision",
+      "group": "system",
+      "outline": "assets/outline/system-cassette-vision.svg",
+      "illustrated": "assets/illustrated/system-cassette-vision.svg",
+      "compact": "assets/compact/system-cassette-vision.svg"
+    },
+    {
+      "key": "system-cd-i",
+      "name": "Philips CD-i",
+      "group": "system",
+      "outline": "assets/outline/system-cd-i.svg",
+      "illustrated": "assets/illustrated/system-cd-i.svg",
+      "compact": "assets/compact/system-cd-i.svg"
+    },
+    {
+      "key": "system-cd32",
+      "name": "Amiga CD32",
+      "group": "system",
+      "outline": "assets/outline/system-cd32.svg",
+      "illustrated": "assets/illustrated/system-cd32.svg",
+      "compact": "assets/compact/system-cd32.svg"
+    },
+    {
+      "key": "system-cdtv",
+      "name": "Commodore CDTV",
+      "group": "system",
+      "outline": "assets/outline/system-cdtv.svg",
+      "illustrated": "assets/illustrated/system-cdtv.svg",
+      "compact": "assets/compact/system-cdtv.svg"
+    },
+    {
+      "key": "system-channel-f",
+      "name": "Channel F",
+      "group": "system",
+      "outline": "assets/outline/system-channel-f.svg",
+      "illustrated": "assets/illustrated/system-channel-f.svg",
+      "compact": "assets/compact/system-channel-f.svg"
+    },
+    {
+      "key": "system-colecovision",
+      "name": "ColecoVision",
+      "group": "system",
+      "outline": "assets/outline/system-colecovision.svg",
+      "illustrated": "assets/illustrated/system-colecovision.svg",
+      "compact": "assets/compact/system-colecovision.svg"
+    },
+    {
+      "key": "system-cpc",
+      "name": "Amstrad CPC 464",
+      "group": "system",
+      "outline": "assets/outline/system-cpc.svg",
+      "illustrated": "assets/illustrated/system-cpc.svg",
+      "compact": "assets/compact/system-cpc.svg"
+    },
+    {
+      "key": "system-creativision",
+      "name": "CreatiVision",
+      "group": "system",
+      "outline": "assets/outline/system-creativision.svg",
+      "illustrated": "assets/illustrated/system-creativision.svg",
+      "compact": "assets/compact/system-creativision.svg"
+    },
+    {
+      "key": "system-dina",
+      "name": "Dina 2-in-One",
+      "group": "system",
+      "outline": "assets/outline/system-dina.svg",
+      "illustrated": "assets/illustrated/system-dina.svg",
+      "compact": "assets/compact/system-dina.svg"
+    },
+    {
+      "key": "system-dos",
+      "name": "DOS",
+      "group": "system",
+      "outline": "assets/outline/system-dos.svg",
+      "illustrated": "assets/illustrated/system-dos.svg",
+      "compact": "assets/compact/system-dos.svg"
+    },
+    {
+      "key": "system-dreamcast",
+      "name": "Dreamcast",
+      "group": "system",
+      "outline": "assets/outline/system-dreamcast.svg",
+      "illustrated": "assets/illustrated/system-dreamcast.svg",
+      "compact": "assets/compact/system-dreamcast.svg"
+    },
+    {
+      "key": "system-ds",
+      "name": "Nintendo DS",
+      "group": "system",
+      "outline": "assets/outline/system-ds.svg",
+      "illustrated": "assets/illustrated/system-ds.svg",
+      "compact": "assets/compact/system-ds.svg"
+    },
+    {
+      "key": "system-dsi",
+      "name": "Nintendo DSi",
+      "group": "system",
+      "outline": "assets/outline/system-dsi.svg",
+      "illustrated": "assets/illustrated/system-dsi.svg",
+      "compact": "assets/compact/system-dsi.svg"
+    },
+    {
+      "key": "system-e-reader",
+      "name": "e-Reader",
+      "group": "system",
+      "outline": "assets/outline/system-e-reader.svg",
+      "illustrated": "assets/illustrated/system-e-reader.svg",
+      "compact": "assets/compact/system-e-reader.svg"
+    },
+    {
+      "key": "system-engine",
+      "name": "Game engine",
+      "group": "system",
+      "outline": "assets/outline/system-engine.svg",
+      "illustrated": "assets/illustrated/system-engine.svg",
+      "compact": "assets/compact/system-engine.svg"
+    },
+    {
+      "key": "system-enterprise-128",
+      "name": "Enterprise 128",
+      "group": "system",
+      "outline": "assets/outline/system-enterprise-128.svg",
+      "illustrated": "assets/illustrated/system-enterprise-128.svg",
+      "compact": "assets/compact/system-enterprise-128.svg"
+    },
+    {
+      "key": "system-famicom",
+      "name": "Famicom",
+      "group": "system",
+      "outline": "assets/outline/system-famicom.svg",
+      "illustrated": "assets/illustrated/system-famicom.svg",
+      "compact": "assets/compact/system-famicom.svg"
+    },
+    {
+      "key": "system-fantasy",
+      "name": "Fantasy console",
+      "group": "system",
+      "outline": "assets/outline/system-fantasy.svg",
+      "illustrated": "assets/illustrated/system-fantasy.svg",
+      "compact": "assets/compact/system-fantasy.svg"
+    },
+    {
+      "key": "system-fds",
+      "name": "Famicom Disk System",
+      "group": "system",
+      "outline": "assets/outline/system-fds.svg",
+      "illustrated": "assets/illustrated/system-fds.svg",
+      "compact": "assets/compact/system-fds.svg"
+    },
+    {
+      "key": "system-fm-towns",
+      "name": "FM Towns",
+      "group": "system",
+      "outline": "assets/outline/system-fm-towns.svg",
+      "illustrated": "assets/illustrated/system-fm-towns.svg",
+      "compact": "assets/compact/system-fm-towns.svg"
+    },
+    {
+      "key": "system-gamate",
+      "name": "Gamate",
+      "group": "system",
+      "outline": "assets/outline/system-gamate.svg",
+      "illustrated": "assets/illustrated/system-gamate.svg",
+      "compact": "assets/compact/system-gamate.svg"
+    },
+    {
+      "key": "system-game-boy",
+      "name": "Game Boy",
+      "group": "system",
+      "outline": "assets/outline/system-game-boy.svg",
+      "illustrated": "assets/illustrated/system-game-boy.svg",
+      "compact": "assets/compact/system-game-boy.svg"
+    },
+    {
+      "key": "system-game-boy-color",
+      "name": "Game Boy Color",
+      "group": "system",
+      "outline": "assets/outline/system-game-boy-color.svg",
+      "illustrated": "assets/illustrated/system-game-boy-color.svg",
+      "compact": "assets/compact/system-game-boy-color.svg"
+    },
+    {
+      "key": "system-game-com",
+      "name": "Game.com",
+      "group": "system",
+      "outline": "assets/outline/system-game-com.svg",
+      "illustrated": "assets/illustrated/system-game-com.svg",
+      "compact": "assets/compact/system-game-com.svg"
+    },
+    {
+      "key": "system-game-gear",
+      "name": "Game Gear",
+      "group": "system",
+      "outline": "assets/outline/system-game-gear.svg",
+      "illustrated": "assets/illustrated/system-game-gear.svg",
+      "compact": "assets/compact/system-game-gear.svg"
+    },
+    {
+      "key": "system-game-master",
+      "name": "Game Master",
+      "group": "system",
+      "outline": "assets/outline/system-game-master.svg",
+      "illustrated": "assets/illustrated/system-game-master.svg",
+      "compact": "assets/compact/system-game-master.svg"
+    },
+    {
+      "key": "system-game-port",
+      "name": "Game or port",
+      "group": "system",
+      "outline": "assets/outline/system-game-port.svg",
+      "illustrated": "assets/illustrated/system-game-port.svg",
+      "compact": "assets/compact/system-game-port.svg"
+    },
+    {
+      "key": "system-gamecube",
+      "name": "GameCube",
+      "group": "system",
+      "outline": "assets/outline/system-gamecube.svg",
+      "illustrated": "assets/illustrated/system-gamecube.svg",
+      "compact": "assets/compact/system-gamecube.svg"
+    },
+    {
+      "key": "system-gba",
+      "name": "Game Boy Advance",
+      "group": "system",
+      "outline": "assets/outline/system-gba.svg",
+      "illustrated": "assets/illustrated/system-gba.svg",
+      "compact": "assets/compact/system-gba.svg"
+    },
+    {
+      "key": "system-genesis",
+      "name": "Genesis / Mega Drive",
+      "group": "system",
+      "outline": "assets/outline/system-genesis.svg",
+      "illustrated": "assets/illustrated/system-genesis.svg",
+      "compact": "assets/compact/system-genesis.svg"
+    },
+    {
+      "key": "system-gp32",
+      "name": "GP32",
+      "group": "system",
+      "outline": "assets/outline/system-gp32.svg",
+      "illustrated": "assets/illustrated/system-gp32.svg",
+      "compact": "assets/compact/system-gp32.svg"
+    },
+    {
+      "key": "system-gx4000",
+      "name": "Amstrad GX4000",
+      "group": "system",
+      "outline": "assets/outline/system-gx4000.svg",
+      "illustrated": "assets/illustrated/system-gx4000.svg",
+      "compact": "assets/compact/system-gx4000.svg"
+    },
+    {
+      "key": "system-intellivision",
+      "name": "Intellivision",
+      "group": "system",
+      "outline": "assets/outline/system-intellivision.svg",
+      "illustrated": "assets/illustrated/system-intellivision.svg",
+      "compact": "assets/compact/system-intellivision.svg"
+    },
+    {
+      "key": "system-j2me",
+      "name": "J2ME",
+      "group": "system",
+      "outline": "assets/outline/system-j2me.svg",
+      "illustrated": "assets/illustrated/system-j2me.svg",
+      "compact": "assets/compact/system-j2me.svg"
+    },
+    {
+      "key": "system-jaguar",
+      "name": "Jaguar",
+      "group": "system",
+      "outline": "assets/outline/system-jaguar.svg",
+      "illustrated": "assets/illustrated/system-jaguar.svg",
+      "compact": "assets/compact/system-jaguar.svg"
+    },
+    {
+      "key": "system-jaguar-cd",
+      "name": "Jaguar CD",
+      "group": "system",
+      "outline": "assets/outline/system-jaguar-cd.svg",
+      "illustrated": "assets/illustrated/system-jaguar-cd.svg",
+      "compact": "assets/compact/system-jaguar-cd.svg"
+    },
+    {
+      "key": "system-lcd-game",
+      "name": "LCD handheld",
+      "group": "system",
+      "outline": "assets/outline/system-lcd-game.svg",
+      "illustrated": "assets/illustrated/system-lcd-game.svg",
+      "compact": "assets/compact/system-lcd-game.svg"
+    },
+    {
+      "key": "system-leappad",
+      "name": "LeapPad",
+      "group": "system",
+      "outline": "assets/outline/system-leappad.svg",
+      "illustrated": "assets/illustrated/system-leappad.svg",
+      "compact": "assets/compact/system-leappad.svg"
+    },
+    {
+      "key": "system-leapster",
+      "name": "Leapster",
+      "group": "system",
+      "outline": "assets/outline/system-leapster.svg",
+      "illustrated": "assets/illustrated/system-leapster.svg",
+      "compact": "assets/compact/system-leapster.svg"
+    },
+    {
+      "key": "system-loopy",
+      "name": "Casio Loopy",
+      "group": "system",
+      "outline": "assets/outline/system-loopy.svg",
+      "illustrated": "assets/illustrated/system-loopy.svg",
+      "compact": "assets/compact/system-loopy.svg"
+    },
+    {
+      "key": "system-lynx",
+      "name": "Atari Lynx",
+      "group": "system",
+      "outline": "assets/outline/system-lynx.svg",
+      "illustrated": "assets/illustrated/system-lynx.svg",
+      "compact": "assets/compact/system-lynx.svg"
+    },
+    {
+      "key": "system-mark-iii",
+      "name": "Mark III",
+      "group": "system",
+      "outline": "assets/outline/system-mark-iii.svg",
+      "illustrated": "assets/illustrated/system-mark-iii.svg",
+      "compact": "assets/compact/system-mark-iii.svg"
+    },
+    {
+      "key": "system-master-system",
+      "name": "Master System",
+      "group": "system",
+      "outline": "assets/outline/system-master-system.svg",
+      "illustrated": "assets/illustrated/system-master-system.svg",
+      "compact": "assets/compact/system-master-system.svg"
+    },
+    {
+      "key": "system-mega-duck",
+      "name": "Mega Duck",
+      "group": "system",
+      "outline": "assets/outline/system-mega-duck.svg",
+      "illustrated": "assets/illustrated/system-mega-duck.svg",
+      "compact": "assets/compact/system-mega-duck.svg"
+    },
+    {
+      "key": "system-microvision",
+      "name": "Microvision",
+      "group": "system",
+      "outline": "assets/outline/system-microvision.svg",
+      "illustrated": "assets/illustrated/system-microvision.svg",
+      "compact": "assets/compact/system-microvision.svg"
+    },
+    {
+      "key": "system-mo5",
+      "name": "Thomson MO5",
+      "group": "system",
+      "outline": "assets/outline/system-mo5.svg",
+      "illustrated": "assets/illustrated/system-mo5.svg",
+      "compact": "assets/compact/system-mo5.svg"
+    },
+    {
+      "key": "system-msx",
+      "name": "MSX",
+      "group": "system",
+      "outline": "assets/outline/system-msx.svg",
+      "illustrated": "assets/illustrated/system-msx.svg",
+      "compact": "assets/compact/system-msx.svg"
+    },
+    {
+      "key": "system-msx2",
+      "name": "MSX2",
+      "group": "system",
+      "outline": "assets/outline/system-msx2.svg",
+      "illustrated": "assets/illustrated/system-msx2.svg",
+      "compact": "assets/compact/system-msx2.svg"
+    },
+    {
+      "key": "system-n-gage",
+      "name": "N-Gage",
+      "group": "system",
+      "outline": "assets/outline/system-n-gage.svg",
+      "illustrated": "assets/illustrated/system-n-gage.svg",
+      "compact": "assets/compact/system-n-gage.svg"
+    },
+    {
+      "key": "system-n64",
+      "name": "Nintendo 64",
+      "group": "system",
+      "outline": "assets/outline/system-n64.svg",
+      "illustrated": "assets/illustrated/system-n64.svg",
+      "compact": "assets/compact/system-n64.svg"
+    },
+    {
+      "key": "system-naomi",
+      "name": "NAOMI",
+      "group": "system",
+      "outline": "assets/outline/system-naomi.svg",
+      "illustrated": "assets/illustrated/system-naomi.svg",
+      "compact": "assets/compact/system-naomi.svg"
+    },
+    {
+      "key": "system-naomi-2",
+      "name": "NAOMI 2",
+      "group": "system",
+      "outline": "assets/outline/system-naomi-2.svg",
+      "illustrated": "assets/illustrated/system-naomi-2.svg",
+      "compact": "assets/compact/system-naomi-2.svg"
+    },
+    {
+      "key": "system-neo-geo-aes",
+      "name": "Neo Geo AES",
+      "group": "system",
+      "outline": "assets/outline/system-neo-geo-aes.svg",
+      "illustrated": "assets/illustrated/system-neo-geo-aes.svg",
+      "compact": "assets/compact/system-neo-geo-aes.svg"
+    },
+    {
+      "key": "system-neo-geo-cd",
+      "name": "Neo Geo CD",
+      "group": "system",
+      "outline": "assets/outline/system-neo-geo-cd.svg",
+      "illustrated": "assets/illustrated/system-neo-geo-cd.svg",
+      "compact": "assets/compact/system-neo-geo-cd.svg"
+    },
+    {
+      "key": "system-neo-geo-pocket",
+      "name": "Neo Geo Pocket",
+      "group": "system",
+      "outline": "assets/outline/system-neo-geo-pocket.svg",
+      "illustrated": "assets/illustrated/system-neo-geo-pocket.svg",
+      "compact": "assets/compact/system-neo-geo-pocket.svg"
+    },
+    {
+      "key": "system-neo-geo-pocket-color",
+      "name": "Neo Geo Pocket Color",
+      "group": "system",
+      "outline": "assets/outline/system-neo-geo-pocket-color.svg",
+      "illustrated": "assets/illustrated/system-neo-geo-pocket-color.svg",
+      "compact": "assets/compact/system-neo-geo-pocket-color.svg"
+    },
+    {
+      "key": "system-nes",
+      "name": "NES",
+      "group": "system",
+      "outline": "assets/outline/system-nes.svg",
+      "illustrated": "assets/illustrated/system-nes.svg",
+      "compact": "assets/compact/system-nes.svg"
+    },
+    {
+      "key": "system-new-3ds",
+      "name": "New Nintendo 3DS",
+      "group": "system",
+      "outline": "assets/outline/system-new-3ds.svg",
+      "illustrated": "assets/illustrated/system-new-3ds.svg",
+      "compact": "assets/compact/system-new-3ds.svg"
+    },
+    {
+      "key": "system-odyssey-2",
+      "name": "Odyssey²",
+      "group": "system",
+      "outline": "assets/outline/system-odyssey-2.svg",
+      "illustrated": "assets/illustrated/system-odyssey-2.svg",
+      "compact": "assets/compact/system-odyssey-2.svg"
+    },
+    {
+      "key": "system-palm",
+      "name": "Palm OS",
+      "group": "system",
+      "outline": "assets/outline/system-palm.svg",
+      "illustrated": "assets/illustrated/system-palm.svg",
+      "compact": "assets/compact/system-palm.svg"
+    },
+    {
+      "key": "system-pc-88",
+      "name": "NEC PC-88",
+      "group": "system",
+      "outline": "assets/outline/system-pc-88.svg",
+      "illustrated": "assets/illustrated/system-pc-88.svg",
+      "compact": "assets/compact/system-pc-88.svg"
+    },
+    {
+      "key": "system-pc-98",
+      "name": "NEC PC-98",
+      "group": "system",
+      "outline": "assets/outline/system-pc-98.svg",
+      "illustrated": "assets/illustrated/system-pc-98.svg",
+      "compact": "assets/compact/system-pc-98.svg"
+    },
+    {
+      "key": "system-pc-engine",
+      "name": "PC Engine",
+      "group": "system",
+      "outline": "assets/outline/system-pc-engine.svg",
+      "illustrated": "assets/illustrated/system-pc-engine.svg",
+      "compact": "assets/compact/system-pc-engine.svg"
+    },
+    {
+      "key": "system-pc-engine-cd",
+      "name": "PC Engine CD",
+      "group": "system",
+      "outline": "assets/outline/system-pc-engine-cd.svg",
+      "illustrated": "assets/illustrated/system-pc-engine-cd.svg",
+      "compact": "assets/compact/system-pc-engine-cd.svg"
+    },
+    {
+      "key": "system-pc-fx",
+      "name": "PC-FX",
+      "group": "system",
+      "outline": "assets/outline/system-pc-fx.svg",
+      "illustrated": "assets/illustrated/system-pc-fx.svg",
+      "compact": "assets/compact/system-pc-fx.svg"
+    },
+    {
+      "key": "system-pet",
+      "name": "Commodore PET",
+      "group": "system",
+      "outline": "assets/outline/system-pet.svg",
+      "illustrated": "assets/illustrated/system-pet.svg",
+      "compact": "assets/compact/system-pet.svg"
+    },
+    {
+      "key": "system-picno",
+      "name": "Konami Picno",
+      "group": "system",
+      "outline": "assets/outline/system-picno.svg",
+      "illustrated": "assets/illustrated/system-picno.svg",
+      "compact": "assets/compact/system-picno.svg"
+    },
+    {
+      "key": "system-pico",
+      "name": "Pico",
+      "group": "system",
+      "outline": "assets/outline/system-pico.svg",
+      "illustrated": "assets/illustrated/system-pico.svg",
+      "compact": "assets/compact/system-pico.svg"
+    },
+    {
+      "key": "system-platform",
+      "name": "Other system",
+      "group": "system",
+      "outline": "assets/outline/system-platform.svg",
+      "illustrated": "assets/illustrated/system-platform.svg",
+      "compact": "assets/compact/system-platform.svg"
+    },
+    {
+      "key": "system-playstation",
+      "name": "PlayStation",
+      "group": "system",
+      "outline": "assets/outline/system-playstation.svg",
+      "illustrated": "assets/illustrated/system-playstation.svg",
+      "compact": "assets/compact/system-playstation.svg"
+    },
+    {
+      "key": "system-plus-4",
+      "name": "Commodore Plus/4",
+      "group": "system",
+      "outline": "assets/outline/system-plus-4.svg",
+      "illustrated": "assets/illustrated/system-plus-4.svg",
+      "compact": "assets/compact/system-plus-4.svg"
+    },
+    {
+      "key": "system-pocket-challenge-v2",
+      "name": "Pocket Challenge V2",
+      "group": "system",
+      "outline": "assets/outline/system-pocket-challenge-v2.svg",
+      "illustrated": "assets/illustrated/system-pocket-challenge-v2.svg",
+      "compact": "assets/compact/system-pocket-challenge-v2.svg"
+    },
+    {
+      "key": "system-pokemon-mini",
+      "name": "Pokémon Mini",
+      "group": "system",
+      "outline": "assets/outline/system-pokemon-mini.svg",
+      "illustrated": "assets/illustrated/system-pokemon-mini.svg",
+      "compact": "assets/compact/system-pokemon-mini.svg"
+    },
+    {
+      "key": "system-ps-vita",
+      "name": "PS Vita",
+      "group": "system",
+      "outline": "assets/outline/system-ps-vita.svg",
+      "illustrated": "assets/illustrated/system-ps-vita.svg",
+      "compact": "assets/compact/system-ps-vita.svg"
+    },
+    {
+      "key": "system-ps2",
+      "name": "PlayStation 2",
+      "group": "system",
+      "outline": "assets/outline/system-ps2.svg",
+      "illustrated": "assets/illustrated/system-ps2.svg",
+      "compact": "assets/compact/system-ps2.svg"
+    },
+    {
+      "key": "system-ps3",
+      "name": "PlayStation 3",
+      "group": "system",
+      "outline": "assets/outline/system-ps3.svg",
+      "illustrated": "assets/illustrated/system-ps3.svg",
+      "compact": "assets/compact/system-ps3.svg"
+    },
+    {
+      "key": "system-psp",
+      "name": "PSP",
+      "group": "system",
+      "outline": "assets/outline/system-psp.svg",
+      "illustrated": "assets/illustrated/system-psp.svg",
+      "compact": "assets/compact/system-psp.svg"
+    },
+    {
+      "key": "system-pv-1000",
+      "name": "Casio PV-1000",
+      "group": "system",
+      "outline": "assets/outline/system-pv-1000.svg",
+      "illustrated": "assets/illustrated/system-pv-1000.svg",
+      "compact": "assets/compact/system-pv-1000.svg"
+    },
+    {
+      "key": "system-rx-78",
+      "name": "Bandai RX-78",
+      "group": "system",
+      "outline": "assets/outline/system-rx-78.svg",
+      "illustrated": "assets/illustrated/system-rx-78.svg",
+      "compact": "assets/compact/system-rx-78.svg"
+    },
+    {
+      "key": "system-satellaview",
+      "name": "Satellaview",
+      "group": "system",
+      "outline": "assets/outline/system-satellaview.svg",
+      "illustrated": "assets/illustrated/system-satellaview.svg",
+      "compact": "assets/compact/system-satellaview.svg"
+    },
+    {
+      "key": "system-saturn",
+      "name": "Saturn",
+      "group": "system",
+      "outline": "assets/outline/system-saturn.svg",
+      "illustrated": "assets/illustrated/system-saturn.svg",
+      "compact": "assets/compact/system-saturn.svg"
+    },
+    {
+      "key": "system-sega-cd",
+      "name": "Mega-CD / Sega CD",
+      "group": "system",
+      "outline": "assets/outline/system-sega-cd.svg",
+      "illustrated": "assets/illustrated/system-sega-cd.svg",
+      "compact": "assets/compact/system-sega-cd.svg"
+    },
+    {
+      "key": "system-sg-1000",
+      "name": "SG-1000",
+      "group": "system",
+      "outline": "assets/outline/system-sg-1000.svg",
+      "illustrated": "assets/illustrated/system-sg-1000.svg",
+      "compact": "assets/compact/system-sg-1000.svg"
+    },
+    {
+      "key": "system-snes",
+      "name": "SNES",
+      "group": "system",
+      "outline": "assets/outline/system-snes.svg",
+      "illustrated": "assets/illustrated/system-snes.svg",
+      "compact": "assets/compact/system-snes.svg"
+    },
+    {
+      "key": "system-studio-ii",
+      "name": "RCA Studio II",
+      "group": "system",
+      "outline": "assets/outline/system-studio-ii.svg",
+      "illustrated": "assets/illustrated/system-studio-ii.svg",
+      "compact": "assets/compact/system-studio-ii.svg"
+    },
+    {
+      "key": "system-sufami-turbo",
+      "name": "Sufami Turbo",
+      "group": "system",
+      "outline": "assets/outline/system-sufami-turbo.svg",
+      "illustrated": "assets/illustrated/system-sufami-turbo.svg",
+      "compact": "assets/compact/system-sufami-turbo.svg"
+    },
+    {
+      "key": "system-super-acan",
+      "name": "Super A’Can",
+      "group": "system",
+      "outline": "assets/outline/system-super-acan.svg",
+      "illustrated": "assets/illustrated/system-super-acan.svg",
+      "compact": "assets/compact/system-super-acan.svg"
+    },
+    {
+      "key": "system-super-cassette-vision",
+      "name": "Super Cassette Vision",
+      "group": "system",
+      "outline": "assets/outline/system-super-cassette-vision.svg",
+      "illustrated": "assets/illustrated/system-super-cassette-vision.svg",
+      "compact": "assets/compact/system-super-cassette-vision.svg"
+    },
+    {
+      "key": "system-super-famicom",
+      "name": "Super Famicom",
+      "group": "system",
+      "outline": "assets/outline/system-super-famicom.svg",
+      "illustrated": "assets/illustrated/system-super-famicom.svg",
+      "compact": "assets/compact/system-super-famicom.svg"
+    },
+    {
+      "key": "system-super-vision-8000",
+      "name": "Super Vision 8000",
+      "group": "system",
+      "outline": "assets/outline/system-super-vision-8000.svg",
+      "illustrated": "assets/illustrated/system-super-vision-8000.svg",
+      "compact": "assets/compact/system-super-vision-8000.svg"
+    },
+    {
+      "key": "system-supergrafx",
+      "name": "SuperGrafx",
+      "group": "system",
+      "outline": "assets/outline/system-supergrafx.svg",
+      "illustrated": "assets/illustrated/system-supergrafx.svg",
+      "compact": "assets/compact/system-supergrafx.svg"
+    },
+    {
+      "key": "system-supervision",
+      "name": "Supervision",
+      "group": "system",
+      "outline": "assets/outline/system-supervision.svg",
+      "illustrated": "assets/illustrated/system-supervision.svg",
+      "compact": "assets/compact/system-supervision.svg"
+    },
+    {
+      "key": "system-svi-318",
+      "name": "Spectravideo SVI-318",
+      "group": "system",
+      "outline": "assets/outline/system-svi-318.svg",
+      "illustrated": "assets/illustrated/system-svi-318.svg",
+      "compact": "assets/compact/system-svi-318.svg"
+    },
+    {
+      "key": "system-switch",
+      "name": "Switch",
+      "group": "system",
+      "outline": "assets/outline/system-switch.svg",
+      "illustrated": "assets/illustrated/system-switch.svg",
+      "compact": "assets/compact/system-switch.svg"
+    },
+    {
+      "key": "system-symbian",
+      "name": "Symbian",
+      "group": "system",
+      "outline": "assets/outline/system-symbian.svg",
+      "illustrated": "assets/illustrated/system-symbian.svg",
+      "compact": "assets/compact/system-symbian.svg"
+    },
+    {
+      "key": "system-telstar",
+      "name": "Telstar",
+      "group": "system",
+      "outline": "assets/outline/system-telstar.svg",
+      "illustrated": "assets/illustrated/system-telstar.svg",
+      "compact": "assets/compact/system-telstar.svg"
+    },
+    {
+      "key": "system-telstar-arcade",
+      "name": "Telstar Arcade",
+      "group": "system",
+      "outline": "assets/outline/system-telstar-arcade.svg",
+      "illustrated": "assets/illustrated/system-telstar-arcade.svg",
+      "compact": "assets/compact/system-telstar-arcade.svg"
+    },
+    {
+      "key": "system-turboexpress",
+      "name": "TurboExpress",
+      "group": "system",
+      "outline": "assets/outline/system-turboexpress.svg",
+      "illustrated": "assets/illustrated/system-turboexpress.svg",
+      "compact": "assets/compact/system-turboexpress.svg"
+    },
+    {
+      "key": "system-turbografx-16",
+      "name": "TurboGrafx-16",
+      "group": "system",
+      "outline": "assets/outline/system-turbografx-16.svg",
+      "illustrated": "assets/illustrated/system-turbografx-16.svg",
+      "compact": "assets/compact/system-turbografx-16.svg"
+    },
+    {
+      "key": "system-tv-computer",
+      "name": "Videoton TV Computer",
+      "group": "system",
+      "outline": "assets/outline/system-tv-computer.svg",
+      "illustrated": "assets/illustrated/system-tv-computer.svg",
+      "compact": "assets/compact/system-tv-computer.svg"
+    },
+    {
+      "key": "system-uzebox",
+      "name": "Uzebox",
+      "group": "system",
+      "outline": "assets/outline/system-uzebox.svg",
+      "illustrated": "assets/illustrated/system-uzebox.svg",
+      "compact": "assets/compact/system-uzebox.svg"
+    },
+    {
+      "key": "system-v-smile",
+      "name": "V.Smile",
+      "group": "system",
+      "outline": "assets/outline/system-v-smile.svg",
+      "illustrated": "assets/illustrated/system-v-smile.svg",
+      "compact": "assets/compact/system-v-smile.svg"
+    },
+    {
+      "key": "system-vc-4000",
+      "name": "Interton VC 4000",
+      "group": "system",
+      "outline": "assets/outline/system-vc-4000.svg",
+      "illustrated": "assets/illustrated/system-vc-4000.svg",
+      "compact": "assets/compact/system-vc-4000.svg"
+    },
+    {
+      "key": "system-vectrex",
+      "name": "Vectrex",
+      "group": "system",
+      "outline": "assets/outline/system-vectrex.svg",
+      "illustrated": "assets/illustrated/system-vectrex.svg",
+      "compact": "assets/compact/system-vectrex.svg"
+    },
+    {
+      "key": "system-vic-20",
+      "name": "VIC-20",
+      "group": "system",
+      "outline": "assets/outline/system-vic-20.svg",
+      "illustrated": "assets/illustrated/system-vic-20.svg",
+      "compact": "assets/compact/system-vic-20.svg"
+    },
+    {
+      "key": "system-videopac-plus",
+      "name": "Videopac+",
+      "group": "system",
+      "outline": "assets/outline/system-videopac-plus.svg",
+      "illustrated": "assets/illustrated/system-videopac-plus.svg",
+      "compact": "assets/compact/system-videopac-plus.svg"
+    },
+    {
+      "key": "system-virtual-boy",
+      "name": "Virtual Boy",
+      "group": "system",
+      "outline": "assets/outline/system-virtual-boy.svg",
+      "illustrated": "assets/illustrated/system-virtual-boy.svg",
+      "compact": "assets/compact/system-virtual-boy.svg"
+    },
+    {
+      "key": "system-vm",
+      "name": "Virtual machine",
+      "group": "system",
+      "outline": "assets/outline/system-vm.svg",
+      "illustrated": "assets/illustrated/system-vm.svg",
+      "compact": "assets/compact/system-vm.svg"
+    },
+    {
+      "key": "system-wii",
+      "name": "Wii",
+      "group": "system",
+      "outline": "assets/outline/system-wii.svg",
+      "illustrated": "assets/illustrated/system-wii.svg",
+      "compact": "assets/compact/system-wii.svg"
+    },
+    {
+      "key": "system-wii-u",
+      "name": "Wii U",
+      "group": "system",
+      "outline": "assets/outline/system-wii-u.svg",
+      "illustrated": "assets/illustrated/system-wii-u.svg",
+      "compact": "assets/compact/system-wii-u.svg"
+    },
+    {
+      "key": "system-wonderswan",
+      "name": "WonderSwan",
+      "group": "system",
+      "outline": "assets/outline/system-wonderswan.svg",
+      "illustrated": "assets/illustrated/system-wonderswan.svg",
+      "compact": "assets/compact/system-wonderswan.svg"
+    },
+    {
+      "key": "system-wonderswan-color",
+      "name": "WonderSwan Color",
+      "group": "system",
+      "outline": "assets/outline/system-wonderswan-color.svg",
+      "illustrated": "assets/illustrated/system-wonderswan-color.svg",
+      "compact": "assets/compact/system-wonderswan-color.svg"
+    },
+    {
+      "key": "system-x1",
+      "name": "Sharp X1",
+      "group": "system",
+      "outline": "assets/outline/system-x1.svg",
+      "illustrated": "assets/illustrated/system-x1.svg",
+      "compact": "assets/compact/system-x1.svg"
+    },
+    {
+      "key": "system-x68000",
+      "name": "Sharp X68000",
+      "group": "system",
+      "outline": "assets/outline/system-x68000.svg",
+      "illustrated": "assets/illustrated/system-x68000.svg",
+      "compact": "assets/compact/system-x68000.svg"
+    },
+    {
+      "key": "system-xbox",
+      "name": "Xbox",
+      "group": "system",
+      "outline": "assets/outline/system-xbox.svg",
+      "illustrated": "assets/illustrated/system-xbox.svg",
+      "compact": "assets/compact/system-xbox.svg"
+    },
+    {
+      "key": "system-xbox-360",
+      "name": "Xbox 360",
+      "group": "system",
+      "outline": "assets/outline/system-xbox-360.svg",
+      "illustrated": "assets/illustrated/system-xbox-360.svg",
+      "compact": "assets/compact/system-xbox-360.svg"
+    },
+    {
+      "key": "system-xegs",
+      "name": "Atari XEGS",
+      "group": "system",
+      "outline": "assets/outline/system-xegs.svg",
+      "illustrated": "assets/illustrated/system-xegs.svg",
+      "compact": "assets/compact/system-xegs.svg"
+    },
+    {
+      "key": "system-zeebo",
+      "name": "Zeebo",
+      "group": "system",
+      "outline": "assets/outline/system-zeebo.svg",
+      "illustrated": "assets/illustrated/system-zeebo.svg",
+      "compact": "assets/compact/system-zeebo.svg"
+    },
+    {
+      "key": "system-zx-spectrum",
+      "name": "ZX Spectrum",
+      "group": "system",
+      "outline": "assets/outline/system-zx-spectrum.svg",
+      "illustrated": "assets/illustrated/system-zx-spectrum.svg",
+      "compact": "assets/compact/system-zx-spectrum.svg"
+    },
+    {
+      "key": "system-zx-spectrum-plus3",
+      "name": "ZX Spectrum +3",
+      "group": "system",
+      "outline": "assets/outline/system-zx-spectrum-plus3.svg",
+      "illustrated": "assets/illustrated/system-zx-spectrum-plus3.svg",
+      "compact": "assets/compact/system-zx-spectrum-plus3.svg"
+    },
+    {
+      "key": "system-zx81",
+      "name": "ZX81",
+      "group": "system",
+      "outline": "assets/outline/system-zx81.svg",
+      "illustrated": "assets/illustrated/system-zx81.svg",
+      "compact": "assets/compact/system-zx81.svg"
+    },
+    {
       "key": "telstar-arcade",
       "name": "Telstar Arcade",
       "group": "cartridge",
@@ -469,12 +1669,28 @@
       "compact": "assets/compact/telstar-arcade.svg"
     },
     {
+      "key": "text",
+      "name": "Text file",
+      "group": "file",
+      "outline": "assets/outline/text.svg",
+      "illustrated": "assets/illustrated/text.svg",
+      "compact": "assets/compact/text.svg"
+    },
+    {
       "key": "vectrex",
       "name": "Vectrex",
       "group": "cartridge",
       "outline": "assets/outline/vectrex.svg",
       "illustrated": "assets/illustrated/vectrex.svg",
       "compact": "assets/compact/vectrex.svg"
+    },
+    {
+      "key": "video",
+      "name": "Video",
+      "group": "file",
+      "outline": "assets/outline/video.svg",
+      "illustrated": "assets/illustrated/video.svg",
+      "compact": "assets/compact/video.svg"
     },
     {
       "key": "virtual-boy",

@@ -1,4 +1,4 @@
-//! Orbit is a set of scalable game media and archive icons.
+//! Orbit provides scalable icons for retro systems, game media, archives and supporting files.
 //!
 //! ```
 //! use retro_media::{icon, Style, FALLBACK};
@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn full_catalog_is_sorted_and_reachable() {
-        assert_eq!(ICONS.len(), 64);
+        assert_eq!(ICONS.len(), 216);
         assert!(ICONS.windows(2).all(|w| w[0].key < w[1].key));
         for entry in ICONS {
             let item = icon(entry.key).unwrap();
@@ -126,6 +126,20 @@ mod tests {
             assert_ne!(item.compact, reference.compact);
             assert_ne!(item.outline, reference.outline);
         }
+    }
+
+    #[test]
+    fn system_media_and_supporting_files_have_separate_keys() {
+        let count = |group: &str| ICONS.iter().filter(|icon| icon.group == group).count();
+        assert_eq!(count("system"), 142);
+        assert_eq!(count("file"), 10);
+        for entry in ICONS {
+            assert_eq!(entry.key.starts_with("system-"), entry.group == "system");
+        }
+        assert_eq!(icon("system-gamecube").unwrap().group, "system");
+        assert_eq!(icon("gamecube").unwrap().group, "disc");
+        assert_eq!(icon("file").unwrap().group, "file");
+        assert_eq!(icon("system-platform").unwrap().group, "system");
     }
 
     #[test]

@@ -1,9 +1,9 @@
 [package]
 name = "retro-media"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 license = "Apache-2.0"
-description = "Offline SVG icons for retro cartridges, game cards, discs, disks and archives"
+description = "Offline SVG icons for retro systems, game media, archives and supporting files"
 repository = "https://github.com/zevarix/retro-media"
 readme = "README.md"
 keywords = ["icons", "retro", "media", "svg", "gaming"]
