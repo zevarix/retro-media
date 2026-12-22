@@ -1,0 +1,56 @@
+{
+  "name": "retro-media",
+  "version": "0.3.0",
+  "description": "Offline SVG icons for retro systems, game media, archives and supporting files",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://zevarix.github.io/retro-media/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zevarix/retro-media.git"
+  },
+  "keywords": [
+    "icons",
+    "retro",
+    "gaming",
+    "svg",
+    "iconify",
+    "emulation",
+    "rom"
+  ],
+  "main": "./js/index.js",
+  "types": "./js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./js/index.d.ts",
+      "default": "./js/index.js"
+    },
+    "./icons": {
+      "types": "./js/icons.d.ts",
+      "default": "./js/icons.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./iconify/outline.json": "./iconify/outline.json",
+    "./iconify/illustrated.json": "./iconify/illustrated.json",
+    "./iconify/compact.json": "./iconify/compact.json",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "assets/",
+    "js/",
+    "iconify/",
+    "manifest.json",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "generate": "node tools/catalog.mjs --write && node tools/pages.mjs --write && node tools/iconify.mjs --write && node tools/npm.mjs --write && node tools/python.mjs --write && node tools/qt.mjs --write",
+    "check": "node tools/catalog.mjs && node tools/pages.mjs && node tools/iconify.mjs && node tools/npm.mjs && node tools/python.mjs && node tools/qt.mjs",
+    "test": "node --test tools/test-npm.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

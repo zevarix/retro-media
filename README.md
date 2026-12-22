@@ -2,7 +2,7 @@
 
 **Orbit** is a set of 216 icons for game libraries, launchers and file browsers. Each pair shows **Illustrated** on the left and **Outline** on the right. Cartridges share an unlettered planet sticker so the shell, grip and contacts stand out.
 
-[Download the v0.3.0 artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.3.0/retro-media-0.3.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Browse all keys](manifest.json)
+[Interactive gallery](https://zevarix.github.io/retro-media/) · [Download the v0.3.0 artwork ZIP](https://github.com/zevarix/retro-media/releases/download/v0.3.0/retro-media-0.3.0.zip) · [Use it with Cargo](#use-it-with-cargo) · [Other ecosystems](#other-ecosystems) · [Browse all keys](manifest.json)
 
 ## All 216 designs
 
@@ -63,13 +63,22 @@ retro-media = { git = "https://github.com/zevarix/retro-media.git", tag = "v0.3.
 ```
 
 ```rust
-use retro_media::{icon, Style, FALLBACK};
+use retro_media::{icon, icons, Style, FALLBACK, FALLBACK_FILE, FALLBACK_SYSTEM};
 
-let system = icon("system-game-boy").unwrap();
+// Use compile-time handles for known icons (no runtime lookup or unwrap):
+let system = icons::SYSTEM_GAME_BOY;
+let document = icons::MANUAL;
+
+// Use `icon(key)` with a family fallback for dynamic keys:
 let media = icon("game-boy").unwrap_or(FALLBACK);
-let document = icon("manual").unwrap();
+let unknown_system = icon("unknown-console").unwrap_or(FALLBACK_SYSTEM);
+let unknown_file = icon("unknown-kind").unwrap_or(FALLBACK_FILE);
+
 assert_eq!(system.group, "system");
 assert_eq!(document.group, "file");
+assert_eq!(unknown_system.key, "system-platform");
+assert_eq!(unknown_file.key, "file");
+
 let row_svg = media.svg(Style::Illustrated, 20);
 let preview_svg = media.svg(Style::Illustrated, 128);
 let stroke_svg = media.svg(Style::Outline, 20);
@@ -78,7 +87,33 @@ assert_eq!(preview_svg, media.illustrated);
 assert_eq!(stroke_svg, media.outline);
 ```
 
-The crate uses `no_std`, has no dependencies and embeds only the SVG artwork and descriptors. It returns borrowed strings. Your app handles rendering. Once built, no network connection or asset folder is needed. To enumerate all entries, use `retro_media::ICONS`. For a reproducible Git dependency, replace `tag` with `rev` and the full release commit.
+The crate uses `no_std`, has no dependencies and embeds only the SVG artwork and descriptors. It returns borrowed strings. Your app handles rendering. Once built, no network connection or asset folder is needed. Use `retro_media::icons::*` for compile-time handles to known keys (keys starting with a digit are prefixed with `ICON_`, such as `ICON_32X`, `ICON_3DS`, `ICON_7Z`), `retro_media::icon(key)` with `FALLBACK*` statics for dynamic keys, or `retro_media::ICONS` to enumerate all entries. For a reproducible Git dependency, replace `tag` with `rev` and the full release commit.
+
+All three artwork variants (`illustrated`, `compact`, `outline`) are enabled by default. To shrink binary size when you only render one style, disable default features:
+
+```toml
+retro-media = { version = "0.3.0", default-features = false, features = ["outline"] }
+```
+
+## Other ecosystems
+
+- **JavaScript / TypeScript (npm):** Tree-shakeable ESM (`js/index.js`, `js/icons.js`) with literal `IconKey` types and `scopeSvgIds()` for safe inline DOM rendering.
+  ```js
+  import { icon, FALLBACK_SYSTEM, scopeSvgIds } from "retro-media";
+  import { MANUAL } from "retro-media/icons";
+
+  const manualSvg = scopeSvgIds(MANUAL.svg("illustrated", 48), "row-1");
+  const systemSvg = (icon("unknown") ?? FALLBACK_SYSTEM).svg("outline", 20);
+  ```
+- **Iconify JSON:** Pre-built Iconify collections in `iconify/outline.json` (`retro-media-outline`), `iconify/illustrated.json` (`retro-media`), and `iconify/compact.json` (`retro-media-compact`), with scoped IDs for inline rendering across React, Vue, Svelte, Astro, Tailwind/UnoCSS, and Figma.
+- **Python (PyPI):** Zero-dependency typed package (`pyproject.toml`, `python/retro_media`) using `importlib.resources` with `Literal` keys, `icons.*` handles, `FALLBACK*` constants, and `scope_svg_ids()`.
+  ```python
+  from retro_media import FALLBACK_SYSTEM, Style, icon, icons
+
+  manual_svg = icons.MANUAL.svg(Style.ILLUSTRATED, 48)
+  system_svg = (icon("unknown") or FALLBACK_SYSTEM).svg(Style.OUTLINE, 20)
+  ```
+- **C / C++ & Qt:** Root `CMakeLists.txt` exposes `retro_media::assets` (`RETRO_MEDIA_ASSETS_DIR`, `RETRO_MEDIA_MANIFEST`, `RETRO_MEDIA_QT_RESOURCE`), and `qt/retro_media.qrc` mounts all SVGs under `:/retro-media/{illustrated,compact,outline}/<key>.svg`.
 
 ## Choose the right asset
 
@@ -100,14 +135,16 @@ The caller supplies the system and medium. The [manifest](manifest.json) lists t
 - Use `sg-1000` for a cartridge and `my-card` for a Sega card. Pick by recorded medium for compatible machines. HuCards use `hucard`. Reserve `telstar-arcade` for the triangular cartridge.
 - Use `gamecube` for the smaller GameCube disc, `psp-umd` for the cased PSP disc and `disc` for standard optical media. The PS Vita game card uses `ps-vita`.
 - Use `zip`, `rar`, `7z` or `archive` for a container. Select artwork for each member independently.
-- Unknown keys return `None`. The existing `FALLBACK` remains `floppy` for unidentified game media. For an unknown platform, use `system-platform`. Never infer the identity of a game from an icon or a generic file extension.
+- Unknown keys return `None`. Pair `icon(key)` with `FALLBACK` (`floppy`) for unidentified game media, `FALLBACK_SYSTEM` (`system-platform`) for an unknown platform, `FALLBACK_FILE` (`file`) for an unknown supporting file, `FALLBACK_ARCHIVE` (`archive`) for an unknown container, or `FALLBACK_DISC` (`disc`) for generic optical media. Never infer the identity of a game from an icon or a generic file extension.
 
 ## Maintain the collection
 
-The three SVG directories are editable masters. Keep the artwork original and free of lettering, logos and game art. Add each key to `manifest.json` in sorted order and supply all three SVGs. Place the key on one sheet in `tools/sheets.json` and update its README image and alternative text. Regenerate the index with `node tools/catalog.mjs --write`, update the expected count in the tests and run the following checks.
+The three SVG directories are editable masters. Keep the artwork original and free of lettering, logos and game art. Add each key to `manifest.json` in sorted order and supply all three SVGs. Place the key on one sheet in `tools/sheets.json` and update its README image and alternative text. Regenerate all derived indexes (`npm run generate`), update the expected count in the tests and run the following checks.
 
 ```sh
-node tools/catalog.mjs
+npm run check
+npm test
+PYTHONPATH=python python -m unittest discover -s python/tests
 cargo fmt --check
 cargo test --offline
 cargo clippy --offline --all-targets -- -D warnings

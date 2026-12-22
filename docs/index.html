@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit — Retro Media Icon Gallery</title>
+  <meta name="description" content="Interactive gallery for Orbit Retro Media: 216 offline SVG icons for retro systems, game media, archives, and supporting files.">
+  <style>
+    :root {
+      --bg: #101622;
+      --bg-subtle: #151d2d;
+      --surface: #1b2537;
+      --surface-hover: #223047;
+      --surface-active: #273752;
+      --border: #2b3952;
+      --border-strong: #425069;
+      --text: #f4f8ff;
+      --text-muted: #a6b9d4;
+      --accent: #8ce5d5;
+      --accent-ink: #0a1b18;
+      --accent-soft: rgba(140, 229, 213, 0.14);
+      --focus: #98ceff;
+      --shadow: 0 10px 28px rgba(4, 8, 16, 0.35);
+      --outline-tint: #8ce5d5;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-subtle: #e9eff7;
+      --surface: #ffffff;
+      --surface-hover: #f7faff;
+      --surface-active: #eaf2fb;
+      --border: #d5dfed;
+      --border-strong: #b4c3d8;
+      --text: #101828;
+      --text-muted: #455670;
+      --accent: #0c7a69;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(12, 122, 105, 0.11);
+      --focus: #0b63ce;
+      --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --outline-tint: #182235;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    body {
+      scrollbar-color: var(--border-strong) var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .brand-mark img {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      filter: brightness(1.06);
+    }
+
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 66px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      caret-color: var(--accent);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-wrap.has-value .search-kbd { display: none; }
+    .search-wrap.has-value .search-clear { display: inline-block; }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .segmented button:hover {
+      color: var(--text);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .size-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+    }
+
+    .size-control label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .size-control input[type="range"] {
+      width: 88px;
+      accent-color: var(--accent);
+    }
+
+    .size-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      min-width: 42px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .size-note {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      padding-left: 6px;
+      border-left: 1px solid var(--border);
+    }
+
+    .tint-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch[aria-pressed="true"] {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tint-picker {
+      width: 22px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pill-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    .result-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 10px;
+    }
+
+    .grid[data-mode="split"] {
+      grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+
+    .tile:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .tile[aria-selected="true"] {
+      background: var(--surface-active);
+      border-color: var(--accent);
+    }
+
+    .tile-art {
+      min-height: 72px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .tile-art .split-divider {
+      width: 1px;
+      height: 44px;
+      background: var(--border-strong);
+      flex: 0 0 1px;
+    }
+
+    .tile-art img, .tile-art svg {
+      display: block;
+      flex: 0 0 auto;
+    }
+
+    .tile-art svg {
+      color: var(--outline-tint);
+    }
+
+    .tile-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tile-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 48px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .inspector {
+      position: sticky;
+      top: 118px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inspector-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .inspector-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .group-tag {
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.72rem;
+    }
+
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .variant-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .variant-stage {
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .variant-stage img {
+      width: 60px;
+      height: 60px;
+      display: block;
+    }
+
+    .variant-stage svg {
+      width: 52px;
+      height: 52px;
+      color: var(--outline-tint);
+      display: block;
+    }
+
+    .variant-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .variant-bytes {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .action-row .btn {
+      justify-content: center;
+    }
+
+    .snippet-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .snippet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .snippet-tabs button {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .snippet-tabs button[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .code-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .code-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .code-box pre {
+      margin: 0;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: var(--text);
+    }
+
+    .copy-code-btn {
+      padding: 2px 8px;
+      font-size: 0.72rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 40;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .inspector {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner, .controls-inner, .workspace {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .grid, .grid[data-mode="split"] {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+      .size-note { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" id="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>Orbit Retro Media <span class="version-pill" id="version-pill">v0.3.0</span></h1>
+          <p>Offline SVG icons for retro systems, game media, archives, and supporting files.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle light or dark theme">Light surface</button>
+        <a class="btn" href="https://github.com/zevarix/retro-media/blob/main/manifest.json">Manifest</a>
+        <a class="btn btn-primary" href="https://github.com/zevarix/retro-media">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-bar" aria-label="Gallery filters and preview controls">
+    <div class="controls-inner">
+      <div class="controls-row">
+        <div class="search-wrap" id="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Search 216 icons by name, key, or group..." autocomplete="off" aria-label="Search icons">
+          <span class="search-kbd" aria-hidden="true">/</span>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">Clear</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Preview style">
+          <button type="button" data-style="split" aria-pressed="true">Split</button>
+          <button type="button" data-style="illustrated" aria-pressed="false">Illustrated</button>
+          <button type="button" data-style="compact" aria-pressed="false">Compact</button>
+          <button type="button" data-style="outline" aria-pressed="false">Outline</button>
+        </div>
+
+        <div class="size-control">
+          <label for="size-slider">Size</label>
+          <input id="size-slider" type="range" min="16" max="96" step="4" value="48">
+          <span class="size-value" id="size-value">48px</span>
+          <span class="size-note" id="size-note">illustrated</span>
+        </div>
+
+        <div class="tint-control" role="group" aria-label="Outline currentColor tint">
+          <span>Tint</span>
+          <button type="button" class="swatch" data-tint="#8ce5d5" style="background:#8ce5d5" title="Mint #8ce5d5" aria-label="Mint tint" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-tint="#b9bdff" style="background:#b9bdff" title="Periwinkle #b9bdff" aria-label="Periwinkle tint" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-tint="#fac58f" style="background:#fac58f" title="Amber #fac58f" aria-label="Amber tint" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-tint="#98ceff" style="background:#98ceff" title="Sky #98ceff" aria-label="Sky tint" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-tint="#f4f8ff" style="background:#f4f8ff" title="White #f4f8ff" aria-label="White tint" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-tint="#182235" style="background:#182235" title="Ink #182235" aria-label="Dark ink tint" aria-pressed="false"></button>
+          <input type="color" id="tint-picker" class="tint-picker" value="#8ce5d5" aria-label="Custom outline color">
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-pills" id="group-pills" role="group" aria-label="Filter by group"></div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section aria-label="Icon catalog">
+      <div class="grid" id="icon-grid" data-mode="split" role="listbox" aria-label="Orbit icons"></div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Selected icon details">
+      <div class="inspector-head">
+        <div>
+          <h2 id="insp-name">NES</h2>
+          <div class="inspector-meta">
+            <span id="insp-key">nes</span>
+            <span class="group-tag" id="insp-group">cartridge</span>
+          </div>
+        </div>
+        <button type="button" class="btn" id="copy-key-btn">Copy key</button>
+      </div>
+
+      <div class="variant-grid">
+        <div class="variant-cell">
+          <div class="variant-stage" id="stage-illustrated"></div>
+          <span class="variant-label">Illustrated</span>
+          <span class="variant-bytes" id="bytes-illustrated"></span>
+        </div>
+        <div class="variant-cell">
+          <div class="variant-stage" id="stage-compact"></div>
+          <span class="variant-label">Compact</span>
+          <span class="variant-bytes" id="bytes-compact"></span>
+        </div>
+        <div class="variant-cell">
+          <div class="variant-stage" id="stage-outline"></div>
+          <span class="variant-label">Outline</span>
+          <span class="variant-bytes" id="bytes-outline"></span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" id="copy-svg-btn">Copy SVG</button>
+        <button type="button" class="btn" id="download-svg-btn">Download .svg</button>
+        <button type="button" class="btn" id="copy-outline-btn">Copy Outline SVG</button>
+        <button type="button" class="btn" id="copy-compact-btn">Copy Compact SVG</button>
+      </div>
+
+      <div class="snippet-section">
+        <div class="snippet-tabs" role="tablist" aria-label="Usage snippets">
+          <button type="button" role="tab" data-lang="rust" aria-selected="true">Rust</button>
+          <button type="button" role="tab" data-lang="ts" aria-selected="false">JS / TS</button>
+          <button type="button" role="tab" data-lang="iconify" aria-selected="false">Iconify</button>
+          <button type="button" role="tab" data-lang="python" aria-selected="false">Python</button>
+          <button type="button" role="tab" data-lang="qt" aria-selected="false">Qt</button>
+        </div>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span id="snippet-meta">Cargo / Rust</span>
+            <button type="button" class="btn copy-code-btn" id="copy-code-btn">Copy</button>
+          </div>
+          <pre><code id="snippet-code"></code></pre>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./catalog-data.js"></script>
+  <script>
+    (() => {
+      const catalog = window.RETRO_MEDIA_CATALOG;
+      if (!catalog || !Array.isArray(catalog.icons)) {
+        document.getElementById('icon-grid').innerHTML =
+          '<div class="empty-state"><h2>Catalog data missing</h2><p>Run <code>node tools/pages.mjs --write</code> to generate <code>docs/catalog-data.js</code>.</p></div>';
+        return;
+      }
+
+      const byKey = new Map(catalog.icons.map(item => [item.key, item]));
+      const uriCache = new Map();
+      const svgDataUri = (key, variant, markup) => {
+        const id = key + ':' + variant;
+        let uri = uriCache.get(id);
+        if (!uri) {
+          uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+          uriCache.set(id, uri);
+        }
+        return uri;
+      };
+
+      const groupLabels = {
+        all: 'All',
+        system: 'Systems',
+        cartridge: 'Cartridges',
+        file: 'Files',
+        archive: 'Archives',
+        disc: 'Discs',
+        fallback: 'Fallback',
+      };
+
+      const groupOrder = ['all', 'system', 'cartridge', 'file', 'archive', 'disc', 'fallback'];
+
+      const state = {
+        query: '',
+        group: 'all',
+        style: 'split',
+        size: 48,
+        tint: '#8ce5d5',
+        theme: 'dark',
+        selected: catalog.icons[0].key,
+        lang: 'rust',
+      };
+
+      document.getElementById('version-pill').textContent = 'v' + catalog.version;
+      const markIcon = byKey.get('system-arcade') || catalog.icons[0];
+      const markImg = document.createElement('img');
+      markImg.src = svgDataUri(markIcon.key, 'illustrated', markIcon.illustrated);
+      markImg.alt = '';
+      document.getElementById('brand-mark').appendChild(markImg);
+
+      const gridEl = document.getElementById('icon-grid');
+      const searchInput = document.getElementById('search-input');
+      const searchWrap = document.getElementById('search-wrap');
+      const resultCountEl = document.getElementById('result-count');
+      const sizeSlider = document.getElementById('size-slider');
+      const sizeValueEl = document.getElementById('size-value');
+      const sizeNoteEl = document.getElementById('size-note');
+      const tintPicker = document.getElementById('tint-picker');
+      const themeToggle = document.getElementById('theme-toggle');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      const showToast = (msg) => {
+        toastEl.textContent = msg;
+        toastEl.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 1700);
+      };
+
+      const copyText = async (text, label) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(label);
+        }
+      };
+
+      const formatBytes = (str) => {
+        const bytes = new Blob([str]).size;
+        return bytes >= 1024 ? (bytes / 1024).toFixed(1) + ' KB' : bytes + ' B';
+      };
+
+      const renderGroupPills = () => {
+        const counts = { all: catalog.icons.length };
+        for (const item of catalog.icons) {
+          counts[item.group] = (counts[item.group] || 0) + 1;
+        }
+        const host = document.getElementById('group-pills');
+        host.innerHTML = '';
+        for (const group of groupOrder) {
+          if (!counts[group]) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill';
+          btn.dataset.group = group;
+          btn.setAttribute('aria-pressed', String(state.group === group));
+          btn.innerHTML = `<span>${groupLabels[group] || group}</span><span class="pill-count">${counts[group]}</span>`;
+          btn.addEventListener('click', () => {
+            state.group = group;
+            renderGroupPills();
+            renderGrid();
+          });
+          host.appendChild(btn);
+        }
+      };
+
+      const effectiveVariant = () => {
+        if (state.style === 'outline') return 'outline';
+        if (state.style === 'compact') return 'compact';
+        return state.size <= 32 ? 'compact' : 'illustrated';
+      };
+
+      const renderOutlineSvg = (markup, px) => {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = markup;
+        const svg = tpl.content.firstElementChild;
+        if (svg) {
+          svg.setAttribute('width', String(px));
+          svg.setAttribute('height', String(px));
+          svg.setAttribute('aria-hidden', 'true');
+        }
+        return svg;
+      };
+
+      const renderRasterImg = (item, variant, px) => {
+        const img = document.createElement('img');
+        img.src = svgDataUri(item.key, variant, item[variant]);
+        img.width = px;
+        img.height = px;
+        img.alt = '';
+        img.loading = 'lazy';
+        return img;
+      };
+
+      const filteredIcons = () => {
+        const q = state.query.trim().toLowerCase();
+        return catalog.icons.filter(item => {
+          if (state.group !== 'all' && item.group !== state.group) return false;
+          if (!q) return true;
+          return (
+            item.key.includes(q) ||
+            item.name.toLowerCase().includes(q) ||
+            item.group.includes(q)
+          );
+        });
+      };
+
+      const fallbackForGroup = (group) => {
+        if (group === 'system') return 'FALLBACK_SYSTEM';
+        if (group === 'file') return 'FALLBACK_FILE';
+        if (group === 'archive') return 'FALLBACK_ARCHIVE';
+        if (group === 'disc') return 'FALLBACK_DISC';
+        return 'FALLBACK';
+      };
+
+      const snippetMeta = {
+        rust: 'Rust (retro-media)',
+        ts: 'JS / TypeScript (retro-media)',
+        iconify: 'Iconify Web Component',
+        python: 'Python (retro-media)',
+        qt: 'Qt Resource (.qrc)',
+      };
+
+      const buildSnippet = (item, lang) => {
+        const fb = fallbackForGroup(item.group);
+        const px = state.size;
+        if (lang === 'rust') {
+          return [
+            `use retro_media::{`,
+            `    icon, icons, Style, ${fb},`,
+            `};`,
+            ``,
+            `// Compile-time handle (no unwrap):`,
+            `let a = icons::${item.ident}`,
+            `    .svg(Style::Illustrated, ${px});`,
+            ``,
+            `// Dynamic key with fallback:`,
+            `let b = icon("${item.key}")`,
+            `    .unwrap_or(${fb})`,
+            `    .svg(Style::Outline, ${px});`,
+          ].join('\n');
+        }
+        if (lang === 'ts') {
+          return [
+            `import { icon, ${fb} } from 'retro-media';`,
+            `import { ${item.ident} } from 'retro-media/icons';`,
+            ``,
+            `const a = ${item.ident}.svg('illustrated', ${px});`,
+            `const b = (icon('${item.key}') ?? ${fb})`,
+            `  .svg('outline', ${px});`,
+          ].join('\n');
+        }
+        if (lang === 'iconify') {
+          return [
+            `<!-- Outline (tintable via CSS color) -->`,
+            `<iconify-icon`,
+            `  icon="retro-media-outline:${item.key}"`,
+            `  width="${px}"`,
+            `></iconify-icon>`,
+            ``,
+            `<!-- Illustrated -->`,
+            `<iconify-icon`,
+            `  icon="retro-media:${item.key}"`,
+            `  width="${px}"`,
+            `></iconify-icon>`,
+          ].join('\n');
+        }
+        if (lang === 'python') {
+          return [
+            `from retro_media import (`,
+            `    icon, icons, Style, ${fb},`,
+            `)`,
+            ``,
+            `a = icons.${item.ident}.svg(Style.ILLUSTRATED, ${px})`,
+            `b = (icon("${item.key}") or ${fb})`,
+            `    .svg(Style.OUTLINE, ${px})`,
+          ].join('\n');
+        }
+        return [
+          `// Add qt/retro_media.qrc to your target`,
+          `QIcon(":/retro-media/illustrated/${item.key}.svg")`,
+          `QIcon(":/retro-media/compact/${item.key}.svg")`,
+          `QIcon(":/retro-media/outline/${item.key}.svg")`,
+        ].join('\n');
+      };
+
+      const renderInspector = () => {
+        const item = byKey.get(state.selected) || catalog.icons[0];
+        if (!item) return;
+
+        document.getElementById('insp-name').textContent = item.name;
+        document.getElementById('insp-key').textContent = item.key;
+        document.getElementById('insp-group').textContent = item.group;
+
+        const sIll = document.getElementById('stage-illustrated');
+        const sComp = document.getElementById('stage-compact');
+        const sOut = document.getElementById('stage-outline');
+        sIll.innerHTML = '';
+        sComp.innerHTML = '';
+        sOut.innerHTML = '';
+
+        sIll.appendChild(renderRasterImg(item, 'illustrated', 60));
+        sComp.appendChild(renderRasterImg(item, 'compact', 60));
+        const outSvg = renderOutlineSvg(item.outline, 52);
+        if (outSvg) sOut.appendChild(outSvg);
+
+        document.getElementById('bytes-illustrated').textContent = formatBytes(item.illustrated);
+        document.getElementById('bytes-compact').textContent = formatBytes(item.compact);
+        document.getElementById('bytes-outline').textContent = formatBytes(item.outline);
+
+        const activeVar = effectiveVariant();
+        document.getElementById('copy-svg-btn').textContent =
+          'Copy ' + activeVar[0].toUpperCase() + activeVar.slice(1) + ' SVG';
+
+        document.getElementById('snippet-meta').textContent = snippetMeta[state.lang] || state.lang;
+        document.getElementById('snippet-code').textContent = buildSnippet(item, state.lang);
+      };
+
+      const renderGrid = () => {
+        const items = filteredIcons();
+        resultCountEl.textContent = items.length + ' / ' + catalog.icons.length + ' icons';
+        gridEl.dataset.mode = state.style;
+        gridEl.innerHTML = '';
+
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML = `<h2>No matching icons</h2><p>Nothing matched "${state.query.replaceAll('<', '&lt;')}" in ${groupLabels[state.group] || state.group}.</p>`;
+          const reset = document.createElement('button');
+          reset.type = 'button';
+          reset.className = 'btn btn-primary';
+          reset.textContent = 'Reset filters';
+          reset.addEventListener('click', () => {
+            state.query = '';
+            state.group = 'all';
+            searchInput.value = '';
+            searchWrap.classList.remove('has-value');
+            renderGroupPills();
+            renderGrid();
+          });
+          empty.appendChild(reset);
+          gridEl.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        const px = state.size;
+        const autoIllustrated = px <= 32 ? 'compact' : 'illustrated';
+
+        for (const item of items) {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'tile';
+          tile.setAttribute('role', 'option');
+          tile.setAttribute('aria-selected', String(item.key === state.selected));
+          tile.dataset.key = item.key;
+
+          const art = document.createElement('div');
+          art.className = 'tile-art';
+
+          if (state.style === 'split') {
+            const splitPx = Math.min(px, 64);
+            art.appendChild(renderRasterImg(item, autoIllustrated, splitPx));
+            const div = document.createElement('span');
+            div.className = 'split-divider';
+            div.setAttribute('aria-hidden', 'true');
+            art.appendChild(div);
+            const outSvg = renderOutlineSvg(item.outline, Math.min(splitPx, 52));
+            if (outSvg) art.appendChild(outSvg);
+          } else if (state.style === 'outline') {
+            const outSvg = renderOutlineSvg(item.outline, px);
+            if (outSvg) art.appendChild(outSvg);
+          } else if (state.style === 'compact') {
+            art.appendChild(renderRasterImg(item, 'compact', px));
+          } else {
+            art.appendChild(renderRasterImg(item, autoIllustrated, px));
+          }
+
+          const name = document.createElement('span');
+          name.className = 'tile-name';
+          name.textContent = item.name;
+          name.title = item.name;
+
+          const key = document.createElement('span');
+          key.className = 'tile-key';
+          key.textContent = item.key;
+
+          tile.append(art, name, key);
+          tile.addEventListener('click', () => {
+            const prev = gridEl.querySelector('.tile[aria-selected="true"]');
+            if (prev) prev.setAttribute('aria-selected', 'false');
+            tile.setAttribute('aria-selected', 'true');
+            state.selected = item.key;
+            renderInspector();
+          });
+
+          frag.appendChild(tile);
+        }
+
+        gridEl.appendChild(frag);
+      };
+
+      const applyTint = (color) => {
+        state.tint = color;
+        document.documentElement.style.setProperty('--outline-tint', color);
+        tintPicker.value = color;
+        document.querySelectorAll('.swatch').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.tint.toLowerCase() === color.toLowerCase()));
+        });
+      };
+
+      const updateSizeUI = () => {
+        sizeValueEl.textContent = state.size + 'px';
+        sizeNoteEl.textContent = state.size <= 32 ? 'compact <=32' : 'illustrated >32';
+      };
+
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value;
+        searchWrap.classList.toggle('has-value', state.query.length > 0);
+        renderGrid();
+      });
+
+      document.getElementById('search-clear').addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        searchWrap.classList.remove('has-value');
+        searchInput.focus();
+        renderGrid();
+      });
+
+      document.querySelectorAll('[data-style]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style = btn.dataset.style;
+          document.querySelectorAll('[data-style]').forEach(b =>
+            b.setAttribute('aria-pressed', String(b === btn)));
+          renderGrid();
+          renderInspector();
+        });
+      });
+
+      sizeSlider.addEventListener('input', () => {
+        state.size = Number(sizeSlider.value);
+        updateSizeUI();
+        renderGrid();
+        renderInspector();
+      });
+
+      document.querySelectorAll('.swatch').forEach(btn => {
+        btn.addEventListener('click', () => applyTint(btn.dataset.tint));
+      });
+
+      tintPicker.addEventListener('input', () => applyTint(tintPicker.value));
+
+      themeToggle.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = state.theme;
+        themeToggle.textContent = state.theme === 'dark' ? 'Light surface' : 'Dark surface';
+        if (state.theme === 'light' && state.tint.toLowerCase() === '#8ce5d5') {
+          applyTint('#182235');
+        } else if (state.theme === 'dark' && state.tint.toLowerCase() === '#182235') {
+          applyTint('#8ce5d5');
+        }
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lang = btn.dataset.lang;
+          document.querySelectorAll('[data-lang]').forEach(b =>
+            b.setAttribute('aria-selected', String(b === btn)));
+          renderInspector();
+        });
+      });
+
+      document.getElementById('copy-key-btn').addEventListener('click', () => {
+        const item = byKey.get(state.selected);
+        if (item) copyText(item.key, 'Copied key: ' + item.key);
+      });
+
+      document.getElementById('copy-svg-btn').addEventListener('click', () => {
+        const item = byKey.get(state.selected);
+        const variant = effectiveVariant();
+        if (item) copyText(item[variant], `Copied ${item.key} (${variant}) SVG`);
+      });
+
+      document.getElementById('copy-outline-btn').addEventListener('click', () => {
+        const item = byKey.get(state.selected);
+        if (item) copyText(item.outline, `Copied ${item.key} (outline) SVG`);
+      });
+
+      document.getElementById('copy-compact-btn').addEventListener('click', () => {
+        const item = byKey.get(state.selected);
+        if (item) copyText(item.compact, `Copied ${item.key} (compact) SVG`);
+      });
+
+      document.getElementById('download-svg-btn').addEventListener('click', () => {
+        const item = byKey.get(state.selected);
+        if (!item) return;
+        const variant = effectiveVariant();
+        const blob = new Blob([item[variant]], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${item.key}-${variant}.svg`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Downloaded ${item.key}-${variant}.svg`);
+      });
+
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        copyText(document.getElementById('snippet-code').textContent, 'Copied snippet');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput && state.query) {
+          state.query = '';
+          searchInput.value = '';
+          searchWrap.classList.remove('has-value');
+          renderGrid();
+        }
+      });
+
+      updateSizeUI();
+      renderGroupPills();
+      renderGrid();
+      renderInspector();
+    })();
+  </script>
+</body>
+</html>

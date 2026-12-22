@@ -4,11 +4,18 @@ version = "0.3.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "Offline SVG icons for retro systems, game media, archives and supporting files"
+homepage = "https://zevarix.github.io/retro-media/"
+documentation = "https://docs.rs/retro-media"
 repository = "https://github.com/zevarix/retro-media"
 readme = "README.md"
 keywords = ["icons", "retro", "media", "svg", "gaming"]
 categories = ["no-std", "gui"]
 include = ["src/**", "assets/**", "manifest.json", "Cargo.toml", "LICENSE", "README.md", "NOTICE"]
-publish = false
+
+[features]
+default = ["illustrated", "compact", "outline"]
+illustrated = []
+compact = []
+outline = []
 
 [dependencies]
