@@ -1,0 +1,17 @@
+# Note: retro-media has zero runtime dependencies in Cargo.toml, package.json,
+# and pyproject.toml, so only GitHub Actions workflow pins require scheduled updates.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "08:00"
+      timezone: "America/Phoenix"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
